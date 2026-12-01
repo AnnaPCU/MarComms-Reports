@@ -10,6 +10,7 @@ import * as website from '@/services/websiteService';
 import * as email from '@/services/emailService';
 import * as webinars from '@/services/webinarsService';
 import * as clients from '@/services/clientService';
+import { latestPeriod } from '@/services/clientService';
 import * as plans from '@/services/plansService';
 import { QUARTERS_2026 } from '@/constants/periods';
 
@@ -25,13 +26,20 @@ const COMPARATIVE = { id: 'cmp', label: 'Comparativa Multi-Cuenta' };
 // Vista temporal: resumen anual de progreso de una cuenta (pedido puntual).
 const YEAR_2026 = { id: 'year-2026', label: 'Resumen del Año 2026' };
 
+// Período con el que abre cada vista: el MÁS RECIENTE con datos de la cuenta
+// (mes; trimestre en Website; evento en Webinars; informe en Planes). Nunca
+// el resumen anual ni la comparativa. En Paid, el último mes de Google Ads;
+// si la cuenta solo tiene campañas (Meta / en paralelo), la más reciente.
+// Se calcula de los datos cargados: no hay que moverlo a mano al sumar un mes.
+const latestOf = (pilar) => (account) => latestPeriod(pilar, { account })?.id ?? null;
+
 export const REGISTRY = {
   social: {
     Component: SocialApp,
     accounts: social.listAccounts(),
     // trimestres (suma de 3 meses) + meses (más reciente primero) + resumen anual + comparativa
     periods: [...social.listQuarters(), ...[...social.listPeriods()].reverse(), YEAR_2026, COMPARATIVE],
-    defaultPeriod: 'm10', // Octubre 2026: último mes cargado
+    latestFor: latestOf('social'),
     hasDataFor: social.hasDataFor,
   },
   paid: {
@@ -53,7 +61,10 @@ export const REGISTRY = {
       return list;
     },
     periodFilterLabel: 'Período/Campaña',
-    defaultPeriod: 'm10', // Octubre 2026: último mes cargado
+    latestFor: (account) =>
+      latestPeriod('paid', { account })?.id ??
+      paid.listSpecialPeriods().find((p) => paid.hasDataFor(account, p.id))?.id ??
+      null,
     hasDataFor: paid.hasDataFor,
   },
   website: {
@@ -61,7 +72,7 @@ export const REGISTRY = {
     accounts: website.listAccounts(),
     // trimestres + resumen anual + comparativa
     periods: [...website.listPeriods(), YEAR_2026, COMPARATIVE],
-    defaultPeriod: 'q3-2026', // último trimestre cargado
+    latestFor: latestOf('website'),
     hasDataFor: website.hasDataFor,
   },
   email: {
@@ -71,7 +82,7 @@ export const REGISTRY = {
     periods: [...email.listPeriods()].reverse(),
     // Cada cuenta tiene su propia campaña: solo se listan los meses con datos.
     periodsFor: (account) => [...email.listPeriods()].reverse().filter((p) => email.hasDataFor(account, p.id)),
-    defaultPeriod: email.listPeriods().slice(-1)[0]?.id ?? null,
+    latestFor: latestOf('email'),
     hasDataFor: email.hasDataFor,
   },
   webinars: {
@@ -82,7 +93,7 @@ export const REGISTRY = {
     // Cada cuenta (LATAM / Global) tiene sus propios eventos.
     periodsFor: (account) => [...webinars.listPeriods()].reverse().filter((p) => webinars.hasDataFor(account, p.id)),
     periodFilterLabel: 'Evento',
-    defaultPeriod: webinars.listPeriods().slice(-1)[0]?.id ?? null,
+    latestFor: latestOf('webinars'),
     hasDataFor: webinars.hasDataFor,
   },
   // Vista por CLIENTE (unidad de negocio + país/región): no es un pilar.
@@ -92,7 +103,7 @@ export const REGISTRY = {
     Component: ClientApp,
     accounts: clients.listClients(),
     periods: [{ id: 'overview', label: 'Vista General' }],
-    defaultPeriod: 'overview',
+    latestFor: () => 'overview',
     accountFilterLabel: 'Cliente',
     hidePeriod: true,
     hasDataFor: (account) => clients.hasDataFor(account),
@@ -111,7 +122,7 @@ export const REGISTRY = {
     periodsFor: (account) => [...plans.listPeriods()].reverse().filter((p) => plans.hasDataFor(account, p.id)),
     periodFilterLabel: 'Informe',
     accountFilterLabel: 'Plan',
-    defaultPeriod: plans.listPeriods().slice(-1)[0]?.id ?? null,
+    latestFor: (account) => [...plans.listPeriods()].reverse().find((p) => plans.hasDataFor(account, p.id))?.id ?? null,
     hasDataFor: plans.hasDataFor,
     badgeText: () => 'Informe de avance del plan',
   },
@@ -119,4 +130,11 @@ export const REGISTRY = {
 
 export function getPilarConfig(id) {
   return REGISTRY[id] ?? REGISTRY.social;
+}
+
+// Período más reciente de la cuenta en el pilar; si no hay ninguno con
+// datos, la primera opción del filtro.
+export function latestPeriodFor(pilarId, account, list) {
+  const cfg = getPilarConfig(pilarId);
+  return cfg.latestFor?.(account) ?? list?.[0]?.id ?? '';
 }

@@ -182,8 +182,8 @@ HubSpot con su rango) va en un `campaña.json` en la raíz de la carpeta.
   "metricas/paid-media/google-ads/AAAA-MM"` → valida que el semanal cuadre
   exacto con el informe de campañas (si no, corta), genera el detalle por
   grupo (`paidDetail.js`) e imprime el bloque del mes para `paidSeed.js`;
-  Claude lo carga, redacta el análisis con esos números, mueve el período
-  por defecto al mes nuevo y valida el seed campaña por campaña.
+  Claude lo carga, redacta el análisis con esos números y valida el seed
+  campaña por campaña (la vista abre sola en el mes nuevo).
 - **Tipo de cambio del mes** (para descargar en ARS, USD o EUR): Claude busca
   el cierre del último día hábil del mes del reporte (si se sube septiembre
   en octubre, el del 30/09): el dólar oficial del Banco de la Nación

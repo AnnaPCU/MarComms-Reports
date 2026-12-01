@@ -1755,3 +1755,18 @@
 
 
 (Tarea automática de Paid Media, sin pedido nuevo: no había entregas sin procesar; se completó el euro/dólar oficial del BCE del 30/10/2026 —1,1172, BOE-A-2026-22881 y tipos de referencia del BCE— que había quedado pendiente en octubre, así que la descarga de octubre en EUR quedó habilitada.)
+
+
+**#145** (1/12/2026)
+
+> Borrá la rama que sobró en GitHub. 
+> Por otro lado necesito que siempre por default en todas las vistas de los reportes, en periodos este filtrado por el mes mas acutal
+
+(La rama `claude/admiring-wozniak-2v8zse` no se pudo borrar desde la sesión: GitHub rechazó el borrado con un 403 de política. Se le pidió al equipo borrarla a mano.)
+
+
+**#146** (1/12/2026)
+
+> EN el modo oscuro en la website tiene mas sentido que los logos de ps y cu esten los blancos. Avisame si no los tenes y te los mando
+
+(En el repo solo están las versiones de color: se pidieron las blancas.)

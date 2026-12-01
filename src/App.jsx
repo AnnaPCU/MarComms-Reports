@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useAuth } from '@/hooks/useAuth';
 import { PILARES, navLabel } from '@/constants/pilares';
-import { getPilarConfig } from '@/pilares/registry';
+import { getPilarConfig, latestPeriodFor } from '@/pilares/registry';
 
 import { BarTop, BarBottom } from '@/components/brand/BrandBars';
 import { Tagline } from '@/components/brand/Tagline';
@@ -30,19 +30,15 @@ function periodsOf(cfg, accountId) {
   return cfg.periodsFor ? cfg.periodsFor(accountId) : cfg.periods;
 }
 
-// Cuenta y período de un pilar: los últimos que se usaron (guardados en el
-// navegador) si siguen existiendo; si no, los defaults del pilar.
+// Cuenta y período de un pilar: la última cuenta que se usó (guardada en el
+// navegador) si sigue existiendo, y SIEMPRE el período más reciente con datos
+// de esa cuenta (pedido del equipo, 1/12/2026): el período elegido no se
+// recuerda, para que nunca se abra un mes viejo después de cargar uno nuevo.
 function navFor(pilarId) {
   const cfg = getPilarConfig(pilarId);
   const saved = loadPref(`nav.${pilarId}`, null);
   const account = cfg.accounts.some((a) => a.id === saved?.account) ? saved.account : (cfg.accounts[0]?.id ?? '');
-  const list = periodsOf(cfg, account);
-  const period = list.some((p) => p.id === saved?.period)
-    ? saved.period
-    : list.some((p) => p.id === cfg.defaultPeriod)
-      ? cfg.defaultPeriod
-      : (list[0]?.id ?? cfg.defaultPeriod ?? '');
-  return { account, period };
+  return { account, period: latestPeriodFor(pilarId, account, periodsOf(cfg, account)) };
 }
 
 // Secciones que el descargable de USO EXTERNO no muestra, además de
@@ -78,8 +74,8 @@ export default function App() {
 
   useEffect(() => {
     savePref('nav.pilar', pilar);
-    savePref(`nav.${pilar}`, { account, period });
-  }, [pilar, account, period]);
+    savePref(`nav.${pilar}`, { account });
+  }, [pilar, account]);
 
   // Al cambiar de pilar, vuelve a la cuenta/período donde se dejó ese pilar.
   function changePilar(id) {
@@ -89,13 +85,10 @@ export default function App() {
     setPeriod(nav.period);
   }
 
-  // Al cambiar de cuenta, si el período actual no existe para esa cuenta,
-  // saltamos al más reciente disponible.
+  // Al cambiar de cuenta, se abre en el período más reciente de esa cuenta.
   function changeAccount(id) {
     setAccount(id);
-    const cfg = getPilarConfig(pilar);
-    const list = periodsOf(cfg, id);
-    if (!list.some((p) => p.id === period)) setPeriod(list[0]?.id ?? '');
+    setPeriod(latestPeriodFor(pilar, id, periodsOf(getPilarConfig(pilar), id)));
   }
 
   if (!authed) return <LoginScreen onLogin={login} />;

@@ -353,7 +353,8 @@ Env vars (`.env.local`): solo `VITE_SHARED_PASSWORD` (opcional; default
     `build_country_seg.py acc=cul mXX=…` + `acc=cuna mXX=…` + `acc=pia mXX=…`. Los scripts
     **fusionan** el mes nuevo con lo ya cargado en `src/data/` (los crudos de
     meses anteriores no viven en el repo). Después sumar el mes a `ML`/`MO`
-    en `socialSeed.js` y mover `defaultPeriod` de Social en el registry.
+    en `socialSeed.js` (el período con el que abre la vista sale solo: es
+    el más reciente con datos).
     Requiere `pip install openpyxl xlrd`. Si un drop trae un nombre de
     subcarpeta nuevo, ajustar `FOLDER_MATCHERS` en `extract_raw.py`.
   - **Email**: por cada envío, el export de destinatarios de Mailchimp
@@ -377,8 +378,8 @@ Env vars (`.env.local`): solo `VITE_SHARED_PASSWORD` (opcional; default
     valida semanal = informe de campañas (si no, corta), escribe
     `paidDetail.js` (fusiona) e imprime el bloque `mXX` de cada cuenta para
     `paidSeed.js`. Pegarlo, redactar `analysis` con esos números, sumar
-    `startedOn` a las campañas que arrancaron a mitad de mes y mover
-    `defaultPeriod` de Paid en el registry.
+    `startedOn` a las campañas que arrancaron a mitad de mes (la vista abre
+    sola en el mes nuevo).
   - **Meta Ads** (una campaña puntual de una o pocas semanas): `python3 -B
     scripts/paid/build_meta.py "metricas/paid-media/meta-ads/AAAA-MM-<campaña>"`
     → valida diario = total, escribe `src/data/paidMeta/<id>.js` y lo
@@ -610,6 +611,13 @@ Env vars (`.env.local`): solo `VITE_SHARED_PASSWORD` (opcional; default
   `exportDate`). Drop archivado en
   `metricas/email-marketing/_procesados/2026-10-ifpa/` (se subió como
   `AAAA-MM-2026-10-IFPA-CAMPAIGN`).
+
+- **Período por defecto: siempre el más reciente** (1/12/2026): todas las
+  vistas abren en el período más reciente con datos de la cuenta, al
+  entrar, al cambiar de pilar y al cambiar de cuenta; ya no se recuerda el
+  período elegido ni se mueve `defaultPeriod` a mano (se reemplazó por
+  `latestFor`). Criterios en `docs/DECISIONES.md` §20. Test:
+  `latestPeriodDefault.test.js`.
 
 - **Paid Media · Google Ads octubre 2026** (17/11/2026): primera entrega
   de la sesión de SEO-SEM por API (cuenta 1606422184, ARS, extraída el

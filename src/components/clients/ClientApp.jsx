@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { getClient, pillarsWithData, periodsFor, latestPeriod } from '@/services/clientService';
 import { useClientOverview } from '@/hooks/useClientOverview';
 import { CLIENT_STR, PILLAR_NAMES } from '@/utils/clientI18n';
@@ -36,10 +36,11 @@ function periodLabel(p, lang) {
 export function ClientApp({ account }) {
   const client = getClient(account);
   const { overview } = useClientOverview(account);
-  // Vista (General o un pilar) y período de cada pilar, recordados por cliente.
+  // Vista (General o un pilar), recordada por cliente. El período de cada
+  // pilar NO se recuerda: siempre abre en el más reciente con datos.
   const [savedView, setView] = usePersistentState(`clients.view.${account}`, 'general');
   const [lang, setLang] = useReportLang('es');
-  const [periods, setPeriods] = usePersistentState(`clients.periods.${account}`, {}); // { [pilar]: periodId }
+  const [periods, setPeriods] = useState({}); // { 'cliente.pilar': periodId } elegido en esta visita
 
   const t = CLIENT_STR[lang];
   const embed = isEmbedReport();
@@ -70,7 +71,8 @@ export function ClientApp({ account }) {
   if (view !== 'general') {
     const ref = client.pillars[view];
     const list = periodsFor(view, ref);
-    const savedPid = list.some((p) => p.id === periods?.[view]) ? periods[view] : null;
+    const key = `${account}.${view}`;
+    const savedPid = list.some((p) => p.id === periods[key]) ? periods[key] : null;
     const pid = savedPid ?? latestPeriod(view, ref)?.id ?? list[0]?.id ?? null;
     const Pilar = PILLAR_APP[view];
     const note = lang === 'en' ? (ref.noteEn ?? ref.note) : ref.note;
@@ -80,7 +82,7 @@ export function ClientApp({ account }) {
           <SegmentedControl
             label={view === 'webinars' ? t.eventLabel : t.periodLabel}
             value={pid}
-            onChange={(id) => setPeriods((prev) => ({ ...prev, [view]: id }))}
+            onChange={(id) => setPeriods((prev) => ({ ...prev, [key]: id }))}
             size="sm"
             options={list.map((p) => ({ id: p.id, label: periodLabel(p, lang) }))}
           />

@@ -46,8 +46,8 @@ social-media/
    segmentación por país de CU Latinoamérica, CU North America y PS Iberia &
    Americas (Argentina, Brasil, Estados Unidos).
 3. Suma el mes a `MO` y `ML` de `src/data/socialSeed.js` (si no, el mes no
-   aparece en el selector aunque esté cargado) y mueve el período por
-   defecto de Social en `src/pilares/registry.jsx`.
+   aparece en el selector aunque esté cargado). La vista abre sola en el
+   mes más reciente con datos.
 4. Verifica los reportes en el navegador, deploya a producción y mueve la
    carpeta del mes a `_procesados/`.
 

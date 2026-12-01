@@ -36,8 +36,8 @@ cuadre **exacto** con el informe de campañas (por cuenta y por campaña; si
 no, corta sin escribir nada), corre `build_detail.py` e imprime, por cuenta,
 el bloque `mXX` para `paidSeed.js` (totales, campañas ordenadas por coste,
 `analysis` vacío). Claude pega el bloque, redacta el análisis con esos
-números (como los meses anteriores), mueve `defaultPeriod` de Paid en el
-registry y valida campaña por campaña. Avisa las campañas cuya primera
+números (como los meses anteriores) y valida campaña por campaña (la vista
+abre sola en el mes más reciente: no hay período por defecto que mover). Avisa las campañas cuya primera
 semana con impresiones es la tercera del mes o después: puede ser un inicio
 a mitad de mes (`startedOn`, del historial de cambios de Google Ads).
 

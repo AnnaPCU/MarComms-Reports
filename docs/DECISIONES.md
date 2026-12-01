@@ -692,7 +692,8 @@ USD como archivo puntual.
 Pedido del equipo el 21/10/2026: al refrescar o volver a entrar, la web
 arrancaba de cero (pilar, cuenta, período y filtros por defecto).
 
-- **Qué se recuerda**: pilar, y por cada pilar la última cuenta y período;
+- **Qué se recuerda**: pilar, y por cada pilar la última cuenta (el
+  período ya no: ver «Período por defecto» abajo);
   país de Social (por cuenta); vista/campaña de Paid y campaña de Email (por
   cuenta y período); pestaña de Website; vista de Webinars; vista y períodos
   de Clientes (por cliente); idioma ES/EN (global, compartido entre pilares)
@@ -711,6 +712,18 @@ arrancaba de cero (pilar, cuenta, período y filtros por defecto).
   parpadee. La impresión a PDF y los descargables salen en claro.
 - Al sumar un color nuevo fijo en un componente (`text-[#…]`, atributo de
   Recharts), agregar su equivalente oscuro en `index.css`.
+- **Período por defecto** (pedido del equipo el 1/12/2026: «siempre por
+  default en todas las vistas de los reportes, en períodos esté filtrado por
+  el mes más actual»): al entrar, al cambiar de pilar y al cambiar de cuenta,
+  la vista abre en el período **más reciente con datos de esa cuenta** (mes;
+  trimestre en Website; evento en Webinars; informe en Planes; en Clientes,
+  el de cada pilar). Nunca el resumen anual ni la comparativa. En Paid, el
+  último mes de Google Ads aunque haya una campaña de Meta o en paralelo
+  (si la cuenta solo tiene campañas, la más reciente). El período elegido
+  ya no se guarda en el navegador, para que nunca abra un mes viejo después
+  de cargar uno nuevo; y se calcula de los datos (`latestFor` en
+  `src/pilares/registry.jsx`), así que no hay que moverlo a mano. Antes,
+  al cambiar de cuenta se mantenía el período si existía en la otra.
 
 
 ## 21. Meta Ads: el objetivo se mide por el destino final de cada anuncio
