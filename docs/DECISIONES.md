@@ -707,7 +707,11 @@ arrancaba de cero (pilar, cuenta, período y filtros por defecto).
 - **Modo oscuro**: botón luna/sol en el header. Clase `dark` en `<html>` y
   una capa de estilos en `index.css` que redefine los colores de marca por
   clase (superficies, textos, bordes, paneles destacados, colores fijos de
-  Recharts), sin tocar cada componente. El logo pasa a su versión blanca. Un
+  Recharts), sin tocar cada componente. El logo de MarComms y, desde el
+  1/12/2026, los de Control Union y Peterson Solutions pasan a su versión
+  blanca oficial (`public/logo-control-union-white.png`,
+  `public/logo-peterson-solutions-white.png`, pasadas por el equipo; campo
+  `white` de `BRAND_LOGOS`). Un
   script en `index.html` aplica el tema antes de pintar para que no
   parpadee. La impresión a PDF y los descargables salen en claro.
 - Al sumar un color nuevo fijo en un componente (`text-[#…]`, atributo de

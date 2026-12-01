@@ -612,6 +612,11 @@ Env vars (`.env.local`): solo `VITE_SHARED_PASSWORD` (opcional; default
   `metricas/email-marketing/_procesados/2026-10-ifpa/` (se subió como
   `AAAA-MM-2026-10-IFPA-CAMPAIGN`).
 
+- **Logos blancos de CU y Peterson en modo oscuro** (1/12/2026): versiones
+  blancas oficiales que pasó el equipo, en `public/`; el header las usa con
+  el tema oscuro (como el de MarComms). Los descargables siguen en claro,
+  con el logo de color.
+
 - **Período por defecto: siempre el más reciente** (1/12/2026): todas las
   vistas abren en el período más reciente con datos de la cuenta, al
   entrar, al cambiar de pilar y al cambiar de cuenta; ya no se recuerda el

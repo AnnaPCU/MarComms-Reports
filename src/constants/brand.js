@@ -79,9 +79,11 @@ export function brandOf(id, name = '') {
   return null;
 }
 
+// `white`: versión blanca oficial (la pasó el equipo el 1/12/2026), para el
+// modo oscuro de la app. Los HTML descargados salen en claro, con la de color.
 export const BRAND_LOGOS = {
-  cu: { src: '/logo-control-union.svg', alt: 'Control Union' },
-  peterson: { src: '/logo-peterson-solutions.png', alt: 'Peterson Solutions' },
+  cu: { src: '/logo-control-union.svg', white: '/logo-control-union-white.png', alt: 'Control Union' },
+  peterson: { src: '/logo-peterson-solutions.png', white: '/logo-peterson-solutions-white.png', alt: 'Peterson Solutions' },
 };
 
 // ── MarComms (equipo autor de los reportes) ──

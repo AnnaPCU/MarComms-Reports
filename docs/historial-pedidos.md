@@ -1769,4 +1769,4 @@
 
 > EN el modo oscuro en la website tiene mas sentido que los logos de ps y cu esten los blancos. Avisame si no los tenes y te los mando
 
-(En el repo solo están las versiones de color: se pidieron las blancas.)
+(En el repo solo estaban las versiones de color: se pidieron las blancas. El equipo las mandó el mismo día — Control Union y Peterson Solutions en PNG blanco con fondo transparente — y se conectaron al modo oscuro.)

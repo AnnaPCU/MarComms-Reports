@@ -42,6 +42,16 @@ export function Logo({ brand = 'cu', className = '' }) {
   const fallback = BRAND_LOGOS[brand];
   const src = EMBED?.logoSrc && brand === EMBED.brand ? EMBED.logoSrc : fallback?.src;
   if (!src) return null;
+  // En la app, con modo oscuro se muestra la versión blanca del logo (como
+  // el de MarComms). Los descargables (embed) siempre van en claro.
+  if (!EMBED && fallback?.white) {
+    return (
+      <>
+        <img src={src} alt={fallback.alt} className={`block w-auto shrink-0 dark:hidden ${className || 'h-9'}`} />
+        <img src={fallback.white} alt={fallback.alt} className={`hidden w-auto shrink-0 dark:block ${className || 'h-9'}`} />
+      </>
+    );
+  }
   return (
     <img
       src={src}
