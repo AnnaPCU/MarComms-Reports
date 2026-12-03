@@ -1,0 +1,6 @@
+Age,Campaign name,Amount spent (USD),Impressions,Reach,Frequency,Link clicks,Unique link clicks,Outbound clicks,Landing page views,Results,Result indicator,Messaging conversations started,Leads
+25-34,PS - ARG - Tecnomani - Campaña GEO,6.41,2992,1284,2.330218,17,17,15,,1,actions:onsite_conversion.messaging_conversation_started_7d,1,
+35-44,PS - ARG - Tecnomani - Campaña GEO,11.9,2607,1103,2.363554,12,12,10,,2,actions:onsite_conversion.messaging_conversation_started_7d,2,
+45-54,PS - ARG - Tecnomani - Campaña GEO,14.8,2589,982,2.636456,10,10,10,,2,actions:onsite_conversion.messaging_conversation_started_7d,2,
+55-64,PS - ARG - Tecnomani - Campaña GEO,7.71,1495,585,2.555556,11,11,9,,3,actions:onsite_conversion.messaging_conversation_started_7d,3,
+65+,PS - ARG - Tecnomani - Campaña GEO,9.92,1221,563,2.168739,17,15,10,,4,actions:onsite_conversion.messaging_conversation_started_7d,4,

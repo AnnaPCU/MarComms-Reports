@@ -1,0 +1,4 @@
+Gender,Campaign name,Amount spent (USD),Impressions,Reach,Frequency,Link clicks,Unique link clicks,Outbound clicks,Landing page views,Results,Result indicator,Messaging conversations started,Leads
+female,PS - ARG - Tecnomani - Campaña GEO,16.64,4147,1845,2.247696,26,26,22,,3,actions:onsite_conversion.messaging_conversation_started_7d,3,
+male,PS - ARG - Tecnomani - Campaña GEO,33.28,6669,2738,2.43572,40,38,32,,9,actions:onsite_conversion.messaging_conversation_started_7d,9,
+unknown,PS - ARG - Tecnomani - Campaña GEO,0.82,88,28,3.142857,1,1,0,,0,actions:onsite_conversion.messaging_conversation_started_7d,,
