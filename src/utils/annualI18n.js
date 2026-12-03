@@ -1,5 +1,5 @@
 // ════════════════════════════════════════════════════════════════
-//  I18N — Resumen del Año (Social). ES + EN.
+//  I18N — Resumen del Año (Social). ES + EN + PT (pt-BR / pt-PT).
 //  El reporte anual se entrega también a audiencias globales (Peterson):
 //  las cuentas Peterson abren en inglés por defecto; las CU en español.
 //  Solo cubre el reporte anual — el resto del sitio queda en español.
@@ -11,7 +11,87 @@ export const ML_EN = {
   m09: 'Sep 2026', m10: 'Oct 2026', m11: 'Nov 2026', m12: 'Dec 2026',
 };
 
+// Meses cortos en portugués (iguales en pt-BR y pt-PT).
+export const ML_PT = {
+  m01: 'Jan 2026', m02: 'Fev 2026', m03: 'Mar 2026', m04: 'Abr 2026',
+  m05: 'Mai 2026', m06: 'Jun 2026', m07: 'Jul 2026', m08: 'Ago 2026',
+  m09: 'Set 2026', m10: 'Out 2026', m11: 'Nov 2026', m12: 'Dez 2026',
+};
+
+// Mapa de meses cortos por idioma (en español se usa el label del seed).
+export const ML_BY_LANG = { en: ML_EN, 'pt-BR': ML_PT, 'pt-PT': ML_PT };
+
+// Nombre corto del mes («Ene», «Jan», «Fev»…) en el idioma del reporte.
+// `fallback` es el label del seed (en español, con el año).
+export function monthShort(id, fallback, lang) {
+  const map = ML_BY_LANG[lang];
+  return ((map && map[id]) || fallback || id).replace(/\s*20\d\d$/, '');
+}
+
 export const PILLAR_EN = { Ambiental: 'Environmental', Social: 'Social', Gobernanza: 'Governance', General: 'General' };
+export const PILLAR_PT_BR = { Ambiental: 'Ambiental', Social: 'Social', Gobernanza: 'Governança', General: 'Geral' };
+export const PILLAR_PT_PT = { Ambiental: 'Ambiental', Social: 'Social', Gobernanza: 'Governação', General: 'Geral' };
+const PILLAR_BY_LANG = { en: PILLAR_EN, 'pt-BR': PILLAR_PT_BR, 'pt-PT': PILLAR_PT_PT };
+
+// Nombre del pilar ESG (recibe el nombre en español de ESG_NAME) en el idioma.
+export function pillarName(esName, lang) {
+  const name = esName || 'General';
+  const map = PILLAR_BY_LANG[lang];
+  return map ? map[name] || map.General : name;
+}
+
+const EXEC_PT_BR = {
+  modeLabel: 'Formato',
+  modeStd: 'Padrão',
+  modeExec: 'Executivo',
+  summarySection: 'Resumo executivo',
+  summaryNote: (a, b) => `${a} – ${b}`,
+  winsTitle: 'Desempenho geral',
+  challengesTitle: 'Desafios',
+  recTitle: 'Recomendação',
+  kpiSection: 'KPIs de negócio',
+  kpiNote: (a, b) => `${a} vs ${b} · com contexto`,
+  thKpi: 'KPI',
+  thTrend: 'Tendência',
+  thCtx: 'Contexto',
+  folSection: 'Crescimento de audiência',
+  folNote: 'Novos seguidores por mês',
+  folChartTitle: 'Novos seguidores',
+  folChartSub: 'Entradas por mês (o LinkedIn não informa saídas por mês)',
+  folNowLabel: 'Base atual de seguidores',
+  folNowFoot: 'Retrato do último export do LinkedIn',
+  folTotalLabel: 'Somados no período',
+  visSection: 'Alcance e visibilidade',
+  visImp: 'Impressões totais',
+  visAvg: 'Impressões por publicação',
+  visVisitors: 'Visitantes do perfil',
+  contentSection: 'Desempenho do conteúdo',
+  contentNote: (n) => `Sobre as ${n} publicações em destaque do ano`,
+  thPillar: 'Tipo de conteúdo',
+  thAvgEr: 'ER médio',
+  thCount: 'Publicações',
+  thClicks: 'Cliques',
+  topSection: 'Principais publicações do ano',
+  topNote: 'As 5 com maior engagement · com leitura',
+  thPost: 'Publicação',
+  thWhy: 'Por que funcionou',
+  workedSection: 'O que funcionou / o que não',
+  workedTitle: 'O que funcionou',
+  didntTitle: 'O que não funcionou',
+  recsSection: 'Recomendações para o próximo trimestre',
+  impactSection: 'Impacto de marketing e próximos passos',
+  dataNote:
+    'Todos os indicadores vêm do LinkedIn Analytics. O LinkedIn não exporta o tráfego encaminhado ao site, leads nem conversões: a proposta é medir esse impacto via UTM + GA4.',
+};
+
+const EXEC_PT_PT = {
+  ...EXEC_PT_BR,
+  folNowFoot: 'Retrato da última exportação do LinkedIn',
+  folTotalLabel: 'Adicionados no período',
+  thWhy: 'Porque funcionou',
+  dataNote:
+    'Todos os indicadores provêm do LinkedIn Analytics. O LinkedIn não exporta o tráfego encaminhado para o site, leads nem conversões: propõe-se medir esse impacto através de UTM + GA4.',
+};
 
 // Labels de la vista EJECUTIVA del resumen anual (narrativa de negocio).
 export const EXEC_STR = {
@@ -101,6 +181,64 @@ export const EXEC_STR = {
     dataNote:
       'All indicators come from LinkedIn Analytics. LinkedIn does not export referred website traffic, leads or conversions: that impact is proposed to be measured via UTM + GA4.',
   },
+  'pt-BR': EXEC_PT_BR,
+  'pt-PT': EXEC_PT_PT,
+};
+
+const ANNUAL_PT_BR = {
+  title: 'Resumo do ano — Progresso 2026',
+  heroLabel: 'Progresso do engagement',
+  heroReach: 'Alcance total',
+  heroFol: 'Seguidores +',
+  heroMonths: 'Meses com dados',
+  pts: 'pts',
+  insightsTitle: 'Progresso do ano — Insights',
+  insightsLabel: 'Leitura anual',
+  subtitle: 'Resumo do ano 2026',
+  kpiSection: 'Indicadores do ano',
+  kpiSectionMonth: 'Indicadores do mês',
+  monthsWithData: (n) => `${n} ${n === 1 ? 'mês' : 'meses'} com dados`,
+  segmentLabel: 'Período',
+  fullYear: 'Ano completo',
+  kImp: 'Impressões acumuladas',
+  kImpM: 'Impressões totais',
+  kEr: 'Engagement Rate médio',
+  kErM: 'Engagement Rate',
+  kErFoot: 'Ponderado pelas impressões',
+  kClk: 'Cliques acumulados',
+  kClkM: 'Cliques totais',
+  kPosts: 'Publicações',
+  kPostsFootYear: (avg) => `~${avg} por mês`,
+  kPostsFootMonth: 'Publicações feitas no mês',
+  kFol: 'Novos seguidores',
+  kFolFoot: (vis) => `${vis} visitas ao perfil`,
+  kVis: 'Visitas únicas ao perfil',
+  evoSection: 'Evolução mês a mês',
+  evoNote: 'LinkedIn orgânico',
+  chReachTitle: 'Alcance vs. engagement',
+  chReachSub: 'Impressões (barras) e ER % (linha) por mês',
+  chClkTitle: 'Cliques e seguidores',
+  chClkSub: 'Cliques (barras) e novos seguidores (área) por mês',
+  sImp: 'Impressões',
+  sEr: 'ER %',
+  sClk: 'Cliques',
+  sFol: 'Seguidores',
+  topPostsYear: 'Principais publicações do ano — por pilar ESG',
+  topPostsYearNote: 'As 5 com maior engagement',
+  topPostsMonth: (m) => `Principais publicações — ${m}`,
+  topPostsMonthNote: 'Por impressões',
+  perfSection: 'Leitura de desempenho — Balanço anual',
+  balanceTitle: 'Balanço do ano',
+  nextSection: 'Conclusão — Próximos passos',
+  singleMonthWarn: 'Apenas um mês com dados.',
+  singleMonthWarn2: 'O resumo já está montado, mas a leitura de progresso (tendência) se completa à medida que mais meses do ano são carregados.',
+  vsPrev: 'vs mês ant.',
+};
+
+const ANNUAL_PT_PT = {
+  ...ANNUAL_PT_BR,
+  kPostsFootMonth: 'Publicações efetuadas no mês',
+  singleMonthWarn2: 'O resumo já está montado, mas a leitura de progresso (tendência) completa-se à medida que forem carregados mais meses do ano.',
 };
 
 export const ANNUAL_STR = {
@@ -202,4 +340,6 @@ export const ANNUAL_STR = {
     singleMonthWarn2: 'The summary is ready, but the progress reading (trend) builds up as more months of the year are loaded.',
     vsPrev: 'vs prev. month',
   },
+  'pt-BR': ANNUAL_PT_BR,
+  'pt-PT': ANNUAL_PT_PT,
 };

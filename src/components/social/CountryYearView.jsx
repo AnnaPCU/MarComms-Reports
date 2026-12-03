@@ -15,9 +15,10 @@ import {
   getSegCountryYearSeries,
   getSegFolBase,
 } from '@/services/socialService';
+import { monthShort } from '@/utils/annualI18n';
 import { genCountryYearInsights } from '@/utils/socialInsights';
-import { SOCIAL_STR } from '@/utils/socialI18n';
-import { countryEn } from '@/utils/webinarsI18n';
+import { SOCIAL_STR, countryName } from '@/utils/socialI18n';
+import { tr, dictOf, ptDe } from '@/utils/lang';
 import { fmt, num } from '@/utils/format';
 import { CU, CHART_TOOLTIP } from '@/constants/brand';
 import { InsightsPanel } from '@/components/shared/InsightsPanel';
@@ -36,12 +37,18 @@ import { Glossary } from '@/components/shared/Glossary';
 //  los meses cargados y muestra la evolución mes a mes.
 // ════════════════════════════════════════════════════════════════
 export function CountryYearView({ account, country, lang = 'es' }) {
-  const t = SOCIAL_STR[lang];
-  const en = lang === 'en';
+  const t = dictOf(SOCIAL_STR, lang);
+  const L = tr(lang);
   const cfg = getSegConfig(account);
   const cInfo = cfg?.countries.find((c) => c.id === country);
   // Nombre del país en el idioma del reporte (el seed lo guarda en español).
-  const name = en ? countryEn(cInfo?.name ?? country) : (cInfo?.name ?? country);
+  const name = countryName(cInfo?.name ?? country, lang);
+  // PT: el país con su artículo. ptName: «o Brasil» / «a Argentina» / «Portugal»
+  // (para «para» + país); ptArt: solo el artículo; ptTo: «ao Brasil» / «à Argentina».
+  const ptD = ptDe(name);
+  const ptName = ptD.replace(/^d(o|a|os|as) /, '$1 ').replace(/^de /, '');
+  const ptArt = ptName.slice(0, ptName.length - name.length);
+  const ptTo = ptD.replace(/^do /, 'ao ').replace(/^da /, 'à ').replace(/^dos /, 'aos ').replace(/^das /, 'às ').replace(/^de /, 'a ');
   const series = useMemo(() => getSegCountryYearSeries(account, country), [account, country]);
   const folBase = useMemo(() => getSegFolBase(account, country), [account, country]);
 
@@ -60,9 +67,9 @@ export function CountryYearView({ account, country, lang = 'es' }) {
       .filter((p) => (p.url && seen.has(p.url) ? false : (seen.add(p.url), true)))
       .sort((a, b) => b.imp - a.imp)
       .slice(0, 5);
-    const empty = series.filter((s) => s.tot && (!s.d || s.d.np === 0)).map((s) => s.short);
+    const empty = series.filter((s) => s.tot && (!s.d || s.d.np === 0)).map((s) => monthShort(s.id, s.short, lang));
     return { withData, imp, clk, np, vis, er, posts, empty };
-  }, [series]);
+  }, [series, lang]);
 
   if (!agg.withData.length) {
     return (
@@ -70,32 +77,45 @@ export function CountryYearView({ account, country, lang = 'es' }) {
         <NoDataScreen
           lang={lang}
           detail={
-            en ? (
-              <>
-                No posts tagged for <strong>{name}</strong> in any 2026 month loaded on the {cfg?.label} account.
-              </>
-            ) : (
-              <>
-                No hay publicaciones etiquetadas para <strong>{name}</strong> en ningún mes
-                cargado de 2026 en la cuenta de {cfg?.label}.
-              </>
-            )
+            <>
+              {L(
+                'No hay publicaciones etiquetadas para ',
+                'No posts tagged for ',
+                `Não há publicações marcadas para ${ptArt}`,
+                `Não há publicações etiquetadas para ${ptArt}`,
+              )}
+              <strong>{name}</strong>
+              {L(
+                ` en ningún mes cargado de 2026 en la cuenta de ${cfg?.label}.`,
+                ` in any 2026 month loaded on the ${cfg?.label} account.`,
+                ` em nenhum mês carregado de 2026 na conta de ${cfg?.label}.`,
+              )}
+            </>
           }
-          hint={<>{en ? `Country attribution is done by hashtag (${cInfo?.tag})` : `La atribución por país se hace por hashtag (${cInfo?.tag})`}</>}
+          hint={
+            <>
+              {L(
+                `La atribución por país se hace por hashtag (${cInfo?.tag})`,
+                `Country attribution is done by hashtag (${cInfo?.tag})`,
+                `A atribuição por país é feita por hashtag (${cInfo?.tag})`,
+                `A atribuição por país faz-se por hashtag (${cInfo?.tag})`,
+              )}
+            </>
+          }
         />
-        <Glossary keys={en ? 'socialEn' : 'social'} />
+        <Glossary keys={t.glossaryKey} />
       </>
     );
   }
 
   const chartData = series
     .filter((s) => s.tot)
-    .map((s) => ({ mes: s.short, [t.dkImp]: s.d?.imp || 0, 'ER %': s.d?.er || 0 }));
+    .map((s) => ({ mes: monthShort(s.id, s.short, lang), [t.dkImp]: s.d?.imp || 0, 'ER %': s.d?.er || 0 }));
 
   return (
     <div className="animate-fade-in">
       <InsightsPanel
-        subtitle={`${cfg.label} · ${name} · ${en ? 'Year 2026' : 'Año 2026'}`}
+        subtitle={`${cfg.label} · ${name} · ${L('Año 2026', 'Year 2026', 'Ano 2026')}`}
         title={t.yInsightsTitle}
         label={t.yInsightLabel}
         actionLabel={t.actionLabel}
@@ -164,32 +184,32 @@ export function CountryYearView({ account, country, lang = 'es' }) {
       </div>
 
       <div className="mb-5 rounded-cu border border-cu-border border-l-4 border-l-cu-cyan bg-cu-cyan/[0.05] px-5 py-3.5 text-[11.5px] leading-relaxed text-cu-dgrey">
-        {en ? (
-          <>
-            <strong className="text-cu-dblue">How this country summary is built:</strong>{' '}
-            it accumulates month by month the posts attributed to {name} by hashtag ({cInfo?.tag})
-            or country mention (metrics at each month's export time)
-            {agg.empty.length ? (
-              <>
-                . Months with no tagged posts for {name}: {agg.empty.join(', ')}
-              </>
-            ) : null}
-            . LinkedIn does not segment new followers or unique visitors by country, so
-            those indicators only exist at the {cfg.label} level.
-          </>
-        ) : (
-          <>
-            <strong className="text-cu-dblue">Cómo se arma este resumen por país:</strong>{' '}
-            acumula mes a mes las publicaciones atribuidas a {name} por hashtag ({cInfo?.tag})
-            o mención de país (métricas al momento del export de cada mes)
-            {agg.empty.length ? (
-              <>
-                . Meses sin publicaciones etiquetadas para {name}: {agg.empty.join(', ')}
-              </>
-            ) : null}
-            . LinkedIn no segmenta por país los seguidores nuevos ni los visitantes únicos,
-            por eso esos indicadores solo existen a nivel {cfg.label}.
-          </>
+        <strong className="text-cu-dblue">
+          {L(
+            'Cómo se arma este resumen por país:',
+            'How this country summary is built:',
+            'Como este resumo por país é montado:',
+            'Como se constrói este resumo por país:',
+          )}
+        </strong>{' '}
+        {L(
+          `acumula mes a mes las publicaciones atribuidas a ${name} por hashtag (${cInfo?.tag}) o mención de país (métricas al momento del export de cada mes)`,
+          `it accumulates month by month the posts attributed to ${name} by hashtag (${cInfo?.tag}) or country mention (metrics at each month's export time)`,
+          `acumula mês a mês as publicações atribuídas ${ptTo} por hashtag (${cInfo?.tag}) ou menção ao país (métricas no momento do export de cada mês)`,
+        )}
+        {agg.empty.length
+          ? L(
+              `. Meses sin publicaciones etiquetadas para ${name}: ${agg.empty.join(', ')}`,
+              `. Months with no tagged posts for ${name}: ${agg.empty.join(', ')}`,
+              `. Meses sem publicações marcadas para ${ptName}: ${agg.empty.join(', ')}`,
+              `. Meses sem publicações etiquetadas para ${ptName}: ${agg.empty.join(', ')}`,
+            )
+          : null}
+        {L(
+          `. LinkedIn no segmenta por país los seguidores nuevos ni los visitantes únicos, por eso esos indicadores solo existen a nivel ${cfg.label}.`,
+          `. LinkedIn does not segment new followers or unique visitors by country, so those indicators only exist at the ${cfg.label} level.`,
+          `. O LinkedIn não segmenta por país os novos seguidores nem os visitantes únicos, por isso esses indicadores só existem no nível de ${cfg.label}.`,
+          `. O LinkedIn não segmenta por país os novos seguidores nem os visitantes únicos, pelo que esses indicadores só existem ao nível de ${cfg.label}.`,
         )}
       </div>
 

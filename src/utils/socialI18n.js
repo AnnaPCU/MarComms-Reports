@@ -1,8 +1,14 @@
 // ════════════════════════════════════════════════════════════════
-//  TEXTOS ES/EN — pilar Social Media (vistas mensual, país y comparativa).
-//  Mismo patrón que paidI18n/emailI18n. El idioma base es ES.
+//  TEXTOS ES/EN/PT — pilar Social Media (vistas mensual, país y comparativa).
+//  Mismo patrón que paidI18n/emailI18n. El idioma base es ES. Portugués en
+//  dos variantes (pt-BR y pt-PT), para los links externos de Brasil y
+//  Portugal (pedido del 3/12/2026); ver src/utils/lang.js.
 //  (El Resumen del Año usa su propio diccionario en socialYearInsights.)
 // ════════════════════════════════════════════════════════════════
+
+import { ptDe, ptEm, ptA, countryPt, isPt, isEn } from '@/utils/lang';
+import { countryEn } from '@/utils/webinarsI18n';
+import { ML } from '@/data/socialSeed';
 
 export const SOCIAL_STR = {
   es: {
@@ -71,6 +77,24 @@ export const SOCIAL_STR = {
     yVisLabel: (name) => `Visualizaciones de página desde ${name} en el año`,
     yVisFoot: 'Suma de los meses cargados — visualizaciones por ubicación, no visitantes únicos',
     dkImp: 'Impresiones',
+    // Textos que antes vivían en los componentes (para sumar PT)
+    loading: 'Cargando datos…',
+    noData: ['No hay datos importados de ', ' para ', '. Importá el archivo correspondiente desde LinkedIn Analytics para verlos acá.'],
+    noDataHint: 'Último mes con datos reales: ',
+    cNoData: (label) => ['No hay publicaciones etiquetadas para ', ' en ', ` en la cuenta de ${label}, ni datos de audiencia por ubicación para el país.`],
+    cHashHint: (tag) => `La atribución por país se hace por hashtag (${tag})`,
+    cMethodTitle: 'Cómo se arma este reporte por país:',
+    cMethod: ({ name, tag, un, q, label }) =>
+      `cada publicación se atribuye a ${name} por hashtag (${tag}) o mención de país; las métricas de contenido son las acumuladas de esos posts al momento del export` +
+      (un ? ` (${un} ${un === 1 ? 'publicación regional' : 'publicaciones regionales'} ${q ? 'del trimestre' : 'del mes'} ${un === 1 ? 'no se atribuye' : 'no se atribuyen'} a ningún país)` : '') +
+      `. LinkedIn no segmenta por país los seguidores nuevos ${q ? 'del trimestre' : 'del mes'} ni los visitantes únicos, por eso esos indicadores solo existen a nivel ${label}.`,
+    postsHead: 'Datos reales LinkedIn Analytics',
+    postsCols: ['#', 'Publicación', 'Pilar', 'Impresiones', 'Eng. Rate', 'Clics', 'Tipo'],
+    esg: { E: 'E — Ambiental', S: 'S — Social', G: 'G — Gobernanza', X: 'Otro' },
+    // Link externo (botón junto a la botonera de idioma, solo en la app)
+    copyLink: 'Copiar link externo',
+    linkCopied: 'Link copiado',
+    copyLinkTitle: 'Link para el cliente: muestra siempre los datos actualizados de esta vista',
   },
 
   en: {
@@ -139,6 +163,184 @@ export const SOCIAL_STR = {
     yVisLabel: (name) => `Page views from ${name} over the year`,
     yVisFoot: 'Sum of the loaded months — views by location, not unique visitors',
     dkImp: 'Impressions',
+    loading: 'Loading data…',
+    noData: ['No data imported for ', ' for ', '. Import the matching LinkedIn Analytics export to see it here.'],
+    noDataHint: 'Last month with real data: ',
+    cNoData: (label) => ['No posts tagged for ', ' in ', ` on the ${label} account, and no audience-by-location data for the country.`],
+    cHashHint: (tag) => `Country attribution is done by hashtag (${tag})`,
+    cMethodTitle: 'How this country report is built:',
+    cMethod: ({ name, tag, un, q, label }) =>
+      `each post is attributed to ${name} by hashtag (${tag}) or country mention; content metrics are those posts' accumulated figures at export time` +
+      (un ? ` (${un} regional ${un === 1 ? 'post' : 'posts'} of the ${q ? 'quarter' : 'month'} not attributed to any country)` : '') +
+      `. LinkedIn does not segment ${q ? 'new quarterly followers' : 'new monthly followers'} or unique visitors by country, so those indicators only exist at the ${label} level.`,
+    postsHead: 'Real LinkedIn Analytics data',
+    postsCols: ['#', 'Post', 'Pillar', 'Impressions', 'Eng. Rate', 'Clicks', 'Type'],
+    esg: { E: 'E — Environmental', S: 'S — Social', G: 'G — Governance', X: 'Other' },
+    copyLink: 'Copy external link',
+    linkCopied: 'Link copied',
+    copyLinkTitle: 'Client link: always shows the up-to-date data of this view',
+  },
+  'pt-BR': {
+    insightsTitle: 'Plano de ação — Insights ESG B2B',
+    insightLabel: 'Tendência mensal',
+    actionLabel: 'Ação recomendada',
+    emptyInsights: 'Informações insuficientes para este período',
+    kpiSection: 'Indicadores-chave',
+    kImp: 'Impressões totais',
+    kEr: 'Engagement Rate',
+    kClk: 'Cliques totais',
+    kPosts: 'Publicações',
+    postsFoot: 'Publicações feitas no mês',
+    kVis: 'Visitas únicas ao perfil',
+    visFoot: 'Visitas únicas ao perfil (proxy — o LinkedIn não exporta «conversões»)',
+    funnelSection: 'Funil de interação — Impressão → Clique → Perfil',
+    funnelNote: 'LinkedIn orgânico',
+    fImp: 'Impressões',
+    fImpDesc: (n) => `O conteúdo foi exibido ${n} vezes`,
+    fClk: 'Cliques',
+    fClkDropNote: 'impressão → clique',
+    fVis: 'Visitas ao perfil',
+    fVisDesc: (n) => `+${n} seguidores`,
+    fVisDropNote: 'clique → visita ao perfil',
+    audSection: 'Audiência — Dados reais do perfil no LinkedIn',
+    topSection: 'Principais publicações — Classificadas por pilar ESG',
+    perfSection: 'Leitura de desempenho',
+    conclusionsTitle: 'Diagnóstico e recomendações',
+    nextSection: 'Conclusão — Próximos passos',
+    nextTitle: 'Próximos passos',
+    glossaryKey: 'socialPtBR',
+    chSenTitle: 'Nível hierárquico',
+    chSenSub: 'Total de seguidores da conta — dados reais',
+    chJobTitle: 'Função profissional',
+    chJobSub: 'As 8 principais funções da audiência — dados reais',
+    followersWord: 'Seguidores',
+    reportLabel: 'Relatório',
+    cKpiSection: (name) => `Indicadores-chave — Conteúdo ${ptDe(name)}`,
+    cKpiNote: (np, mes) => `${np} ${np === 1 ? 'publicação marcada' : 'publicações marcadas'} em ${mes}`,
+    cImpFoot: 'Das publicações do país',
+    cPostsFoot: 'Publicações marcadas com o país',
+    cTopSection: (name) => `Principais publicações — ${name}`,
+    byImpressions: 'Por impressões',
+    cAudSection: (name) => `Audiência — ${name}`,
+    byLocation: 'Por localização (LinkedIn)',
+    cVisLabel: (name) => `Visualizações de página a partir ${ptDe(name)}`,
+    cVisFoot: 'Visualizações do período por localização — não são visitantes únicos',
+    cFolLabel: (name) => `Seguidores da conta ${ptEm(name)}`,
+    cFolFoot: 'Retrato acumulado da última exportação do LinkedIn — não é um dado do mês',
+    cNoPosts: (name, mes) => ['Sem publicações marcadas para ', ` em ${mes}. São exibidos apenas os dados de audiência por localização do país.`],
+    yInsightsTitle: 'Progresso do ano — Insights',
+    yInsightLabel: 'Leitura anual',
+    yKpiSection: (name) => `Indicadores do ano — Conteúdo ${ptDe(name)}`,
+    yKpiNote: (n) => `${n} ${n === 1 ? 'mês' : 'meses'} com publicações do país`,
+    yImpAcc: 'Impressões acumuladas',
+    yErAvg: 'Engagement Rate médio',
+    yErFoot: 'Ponderado por impressões',
+    yClkAcc: 'Cliques acumulados',
+    yPostsFoot: (n) => `~${n} por mês com atividade`,
+    yEvoSection: (name) => `Evolução mês a mês — ${name}`,
+    yChartTitle: 'Alcance vs. Engagement',
+    yChartSub: (name) => `Impressões (barras) e ER % (linha) das publicações ${ptDe(name)} por mês`,
+    yTopSection: (name) => `Principais publicações do ano — ${name}`,
+    yVisLabel: (name) => `Visualizações de página a partir ${ptDe(name)} no ano`,
+    yVisFoot: 'Soma dos meses carregados — visualizações por localização, não visitantes únicos',
+    dkImp: 'Impressões',
+    loading: 'Carregando dados…',
+    noData: ['Não há dados importados de ', ' para ', '. Importe o arquivo correspondente do LinkedIn Analytics para vê-los aqui.'],
+    noDataHint: 'Último mês com dados reais: ',
+    cNoData: (label) => ['Não há publicações marcadas para ', ' em ', ` na conta de ${label}, nem dados de audiência por localização do país.`],
+    cHashHint: (tag) => `A atribuição por país é feita por hashtag (${tag})`,
+    cMethodTitle: 'Como este relatório por país é montado:',
+    cMethod: ({ name, tag, un, q, label }) =>
+      `cada publicação é atribuída ${ptA(name)} por hashtag (${tag}) ou menção ao país; as métricas de conteúdo são as acumuladas dessas publicações no momento da exportação` +
+      (un ? ` (${un} ${un === 1 ? 'publicação regional' : 'publicações regionais'} ${q ? 'do trimestre' : 'do mês'} ${un === 1 ? 'não é atribuída' : 'não são atribuídas'} a nenhum país)` : '') +
+      `. O LinkedIn não segmenta por país os novos seguidores ${q ? 'do trimestre' : 'do mês'} nem os visitantes únicos; por isso, esses indicadores só existem no nível de ${label}.`,
+    postsHead: 'Dados reais do LinkedIn Analytics',
+    postsCols: ['#', 'Publicação', 'Pilar', 'Impressões', 'Eng. Rate', 'Cliques', 'Tipo'],
+    esg: { E: 'E — Ambiental', S: 'S — Social', G: 'G — Governança', X: 'Outro' },
+    copyLink: 'Copiar link externo',
+    linkCopied: 'Link copiado',
+    copyLinkTitle: 'Link para o cliente: mostra sempre os dados atualizados desta vista',
+  },
+  'pt-PT': {
+    insightsTitle: 'Plano de ação — Insights ESG B2B',
+    insightLabel: 'Tendência mensal',
+    actionLabel: 'Ação recomendada',
+    emptyInsights: 'Informação insuficiente para este período',
+    kpiSection: 'Indicadores-chave',
+    kImp: 'Impressões totais',
+    kEr: 'Engagement Rate',
+    kClk: 'Cliques totais',
+    kPosts: 'Publicações',
+    postsFoot: 'Publicações feitas no mês',
+    kVis: 'Visitas únicas ao perfil',
+    visFoot: 'Visitas únicas ao perfil (proxy — o LinkedIn não exporta «conversões»)',
+    funnelSection: 'Funil de interação — Impressão → Clique → Perfil',
+    funnelNote: 'LinkedIn orgânico',
+    fImp: 'Impressões',
+    fImpDesc: (n) => `O conteúdo foi apresentado ${n} vezes`,
+    fClk: 'Cliques',
+    fClkDropNote: 'impressão → clique',
+    fVis: 'Visitas ao perfil',
+    fVisDesc: (n) => `+${n} seguidores`,
+    fVisDropNote: 'clique → visita ao perfil',
+    audSection: 'Audiência — Dados reais do perfil no LinkedIn',
+    topSection: 'Principais publicações — Classificadas por pilar ESG',
+    perfSection: 'Leitura de desempenho',
+    conclusionsTitle: 'Diagnóstico e recomendações',
+    nextSection: 'Conclusão — Próximos passos',
+    nextTitle: 'Próximos passos',
+    glossaryKey: 'socialPtPT',
+    chSenTitle: 'Nível hierárquico',
+    chSenSub: 'Total de seguidores da conta — dados reais',
+    chJobTitle: 'Função profissional',
+    chJobSub: 'As 8 principais funções da audiência — dados reais',
+    followersWord: 'Seguidores',
+    reportLabel: 'Relatório',
+    cKpiSection: (name) => `Indicadores-chave — Conteúdo ${ptDe(name)}`,
+    cKpiNote: (np, mes) => `${np} ${np === 1 ? 'publicação marcada' : 'publicações marcadas'} em ${mes}`,
+    cImpFoot: 'Das publicações do país',
+    cPostsFoot: 'Publicações marcadas com o país',
+    cTopSection: (name) => `Principais publicações — ${name}`,
+    byImpressions: 'Por impressões',
+    cAudSection: (name) => `Audiência — ${name}`,
+    byLocation: 'Por localização (LinkedIn)',
+    cVisLabel: (name) => `Visualizações de página a partir ${ptDe(name)}`,
+    cVisFoot: 'Visualizações do período por localização — não são visitantes únicos',
+    cFolLabel: (name) => `Seguidores da conta ${ptEm(name)}`,
+    cFolFoot: 'Fotografia acumulada da última exportação do LinkedIn — não é um dado do mês',
+    cNoPosts: (name, mes) => ['Sem publicações marcadas para ', ` em ${mes}. São apresentados apenas os dados de audiência por localização do país.`],
+    yInsightsTitle: 'Progresso do ano — Insights',
+    yInsightLabel: 'Leitura anual',
+    yKpiSection: (name) => `Indicadores do ano — Conteúdo ${ptDe(name)}`,
+    yKpiNote: (n) => `${n} ${n === 1 ? 'mês' : 'meses'} com publicações do país`,
+    yImpAcc: 'Impressões acumuladas',
+    yErAvg: 'Engagement Rate médio',
+    yErFoot: 'Ponderado por impressões',
+    yClkAcc: 'Cliques acumulados',
+    yPostsFoot: (n) => `~${n} por mês com atividade`,
+    yEvoSection: (name) => `Evolução mês a mês — ${name}`,
+    yChartTitle: 'Alcance vs. Engagement',
+    yChartSub: (name) => `Impressões (barras) e ER % (linha) das publicações ${ptDe(name)} por mês`,
+    yTopSection: (name) => `Principais publicações do ano — ${name}`,
+    yVisLabel: (name) => `Visualizações de página a partir ${ptDe(name)} no ano`,
+    yVisFoot: 'Soma dos meses carregados — visualizações por localização, não visitantes únicos',
+    dkImp: 'Impressões',
+    loading: 'A carregar dados…',
+    noData: ['Não existem dados importados de ', ' para ', '. Importe o ficheiro correspondente do LinkedIn Analytics para os ver aqui.'],
+    noDataHint: 'Último mês com dados reais: ',
+    cNoData: (label) => ['Não existem publicações marcadas para ', ' em ', ` na conta de ${label}, nem dados de audiência por localização do país.`],
+    cHashHint: (tag) => `A atribuição por país é feita por hashtag (${tag})`,
+    cMethodTitle: 'Como é construído este relatório por país:',
+    cMethod: ({ name, tag, un, q, label }) =>
+      `cada publicação é atribuída ${ptA(name)} por hashtag (${tag}) ou menção ao país; as métricas de conteúdo são as acumuladas dessas publicações no momento da exportação` +
+      (un ? ` (${un} ${un === 1 ? 'publicação regional' : 'publicações regionais'} ${q ? 'do trimestre' : 'do mês'} ${un === 1 ? 'não é atribuída' : 'não são atribuídas'} a nenhum país)` : '') +
+      `. O LinkedIn não segmenta por país os novos seguidores ${q ? 'do trimestre' : 'do mês'} nem os visitantes únicos; por isso, esses indicadores só existem ao nível de ${label}.`,
+    postsHead: 'Dados reais do LinkedIn Analytics',
+    postsCols: ['#', 'Publicação', 'Pilar', 'Impressões', 'Eng. Rate', 'Cliques', 'Tipo'],
+    esg: { E: 'E — Ambiental', S: 'S — Social', G: 'G — Governação', X: 'Outro' },
+    copyLink: 'Copiar link externo',
+    linkCopied: 'Link copiado',
+    copyLinkTitle: 'Link para o cliente: mostra sempre os dados atualizados desta vista',
   },
 };
 
@@ -149,3 +351,69 @@ export const ML_EN = {
   m09: 'September 2026', m10: 'October 2026', m11: 'November 2026', m12: 'December 2026',
   'q1-2026': 'Q1 2026', 'q2-2026': 'Q2 2026', 'q3-2026': 'Q3 2026',
 };
+
+// Meses largos en portugués (iguales en pt-BR y pt-PT).
+export const ML_PT = {
+  m01: 'Janeiro 2026', m02: 'Fevereiro 2026', m03: 'Março 2026', m04: 'Abril 2026',
+  m05: 'Maio 2026', m06: 'Junho 2026', m07: 'Julho 2026', m08: 'Agosto 2026',
+  m09: 'Setembro 2026', m10: 'Outubro 2026', m11: 'Novembro 2026', m12: 'Dezembro 2026',
+  'q1-2026': 'Q1 2026', 'q2-2026': 'Q2 2026', 'q3-2026': 'Q3 2026', 'q4-2026': 'Q4 2026',
+};
+
+// Etiqueta del período en el idioma del reporte (el seed la guarda en ES).
+export function periodLabelOf(period, lang) {
+  if (isEn(lang)) return ML_EN[period] ?? ML[period] ?? period;
+  if (isPt(lang)) return ML_PT[period] ?? ML[period] ?? period;
+  return ML[period] || period;
+}
+
+// Nombre del país en el idioma del reporte (el seed lo guarda en ES).
+export function countryName(name, lang) {
+  if (isEn(lang)) return countryEn(name);
+  if (isPt(lang)) return countryPt(name);
+  return name;
+}
+
+// Etiquetas de audiencia (nivel y función) y tipo de post: el export de
+// LinkedIn viene en español. Lo que no esté en el mapa se muestra tal cual.
+const AUD = {
+  // nivel de responsabilidad: [en, pt-BR, pt-PT]
+  'Sin experiencia': ['Entry', 'Sem experiência', 'Sem experiência'],
+  'Con experiencia': ['Senior', 'Com experiência', 'Com experiência'],
+  Gerente: ['Manager', 'Gerente', 'Gestor'],
+  Director: ['Director', 'Diretor', 'Diretor'],
+  Vicepresidente: ['VP', 'Vice-presidente', 'Vice-presidente'],
+  Directivo: ['CXO', 'Executivo (CXO)', 'Executivo (CXO)'],
+  Propietario: ['Owner', 'Proprietário', 'Proprietário'],
+  Socio: ['Partner', 'Sócio', 'Sócio'],
+  'Formación': ['Training', 'Em formação', 'Em formação'],
+  // función laboral
+  'Administración': ['Administrative', 'Administração', 'Administração'],
+  'Arte y diseño': ['Arts and Design', 'Artes e design', 'Artes e design'],
+  Contabilidad: ['Accounting', 'Contabilidade', 'Contabilidade'],
+  'Control calidad': ['Quality Assurance', 'Controle de qualidade', 'Controlo de qualidade'],
+  'Control de calidad': ['Quality Assurance', 'Controle de qualidade', 'Controlo de qualidade'],
+  'Desarrollo empresarial': ['Business Development', 'Desenvolvimento de negócios', 'Desenvolvimento de negócio'],
+  'Educación': ['Education', 'Educação', 'Educação'],
+  Finanzas: ['Finance', 'Finanças', 'Finanças'],
+  'Gestión de proyectos': ['Program and Project Management', 'Gestão de projetos', 'Gestão de projetos'],
+  'Gestión proyectos': ['Program and Project Management', 'Gestão de projetos', 'Gestão de projetos'],
+  'Ingeniería': ['Engineering', 'Engenharia', 'Engenharia'],
+  'Investigación': ['Research', 'Pesquisa', 'Investigação'],
+  'Medios de comunicación': ['Media and Communication', 'Mídia e comunicação', 'Media e comunicação'],
+  Operaciones: ['Operations', 'Operações', 'Operações'],
+  'Servicios comunitarios': ['Community and Social Services', 'Serviços comunitários', 'Serviços comunitários'],
+  'Servicios sociales': ['Community and Social Services', 'Serviços sociais', 'Serviços sociais'],
+  TI: ['Information Technology', 'TI', 'TI'],
+  'Tecnología de la información': ['Information Technology', 'Tecnologia da informação', 'Tecnologias de informação'],
+  Ventas: ['Sales', 'Vendas', 'Vendas'],
+  // tipo de publicación
+  'Orgánico': ['Organic', 'Orgânico', 'Orgânico'],
+  'Artículo': ['Article', 'Artigo', 'Artigo'],
+  'Vídeo': ['Video', 'Vídeo', 'Vídeo'],
+};
+const AUD_IDX = { en: 0, 'pt-BR': 1, 'pt-PT': 2 };
+export function audLabel(label, lang) {
+  const i = AUD_IDX[lang];
+  return i == null ? label : (AUD[label]?.[i] ?? label);
+}

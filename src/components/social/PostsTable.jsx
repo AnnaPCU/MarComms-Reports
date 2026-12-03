@@ -1,19 +1,19 @@
-import { classifyESG, ESG_LABEL, ESG_CHIP } from '@/utils/esg';
+import { classifyESG, ESG_CHIP } from '@/utils/esg';
 import { num } from '@/utils/format';
-
-const ESG_LABEL_EN = { E: 'E — Environmental', S: 'S — Social', G: 'G — Governance', X: 'Other' };
+import { SOCIAL_STR, audLabel } from '@/utils/socialI18n';
+import { dictOf } from '@/utils/lang';
 
 // Top publicaciones del mes, clasificadas por pilar ESG (ordenadas por impresiones).
-// `lang` ('es' | 'en') traduce la cabecera y los chips — lo usa el reporte anual.
+// `lang` ('es' | 'en' | 'pt-BR' | 'pt-PT') traduce la cabecera y los chips.
 export function PostsTable({ posts, lang = 'es' }) {
-  const en = lang === 'en';
+  const t = dictOf(SOCIAL_STR, lang);
   const sorted = [...(posts || [])].sort((a, b) => b.imp - a.imp).slice(0, 5);
 
   return (
     <div className="mb-5 overflow-x-auto rounded-cu border border-cu-border bg-white px-5 py-4 shadow-cu">
       <div className="mb-3.5 flex flex-wrap items-center gap-2.5">
         <h3 className="text-[10px] font-bold uppercase tracking-[0.5px] text-cu-dblue">
-          {en ? 'Real LinkedIn Analytics data' : 'Datos reales LinkedIn Analytics'}
+          {t.postsHead}
         </h3>
         <div className="ml-auto flex flex-wrap gap-1.5">
           {['E', 'S', 'G', 'X'].map((k) => (
@@ -21,7 +21,7 @@ export function PostsTable({ posts, lang = 'es' }) {
               key={k}
               className={`rounded px-2 py-0.5 text-[9px] font-bold tracking-[0.4px] ${ESG_CHIP[k]}`}
             >
-              {en ? ESG_LABEL_EN[k] : ESG_LABEL[k]}
+              {t.esg[k]}
             </span>
           ))}
         </div>
@@ -30,10 +30,7 @@ export function PostsTable({ posts, lang = 'es' }) {
       <table className="w-full min-w-[620px] border-collapse">
         <thead>
           <tr>
-            {(en
-              ? ['#', 'Post', 'Pillar', 'Impressions', 'Eng. Rate', 'Clicks', 'Type']
-              : ['#', 'Publicación', 'Pilar', 'Impresiones', 'Eng. Rate', 'Clics', 'Tipo']
-            ).map(
+            {t.postsCols.map(
               (h) => (
                 <th
                   key={h}
@@ -84,7 +81,7 @@ export function PostsTable({ posts, lang = 'es' }) {
                 <td className="px-3 py-2.5 text-[12px] font-medium text-cu-dblue">
                   {num(p.clk)}
                 </td>
-                <td className="px-3 py-2.5 text-[11px] text-cu-grey">{p.tp || 'Orgánico'}</td>
+                <td className="px-3 py-2.5 text-[11px] text-cu-grey">{audLabel(p.tp || 'Orgánico', lang)}</td>
               </tr>
             );
           })}

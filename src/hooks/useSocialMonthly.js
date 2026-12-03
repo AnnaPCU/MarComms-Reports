@@ -30,7 +30,7 @@ export function useSocialMonthly(account, period) {
   const [state, setState] = useState(() => compute(account, period));
 
   useEffect(() => {
-    if (EMBED) return; // embed: datos fijos del snapshot
+    if (EMBED?.snapshot) return; // descargable: datos fijos del snapshot (el link externo recalcula)
     setState(compute(account, period));
   }, [account, period]);
 

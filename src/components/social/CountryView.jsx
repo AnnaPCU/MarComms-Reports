@@ -7,10 +7,9 @@ import {
   getSegMonthTotals,
   getSegFolBase,
 } from '@/services/socialService';
-import { ML } from '@/data/socialSeed';
 import { genCountryInsights } from '@/utils/socialInsights';
-import { SOCIAL_STR, ML_EN } from '@/utils/socialI18n';
-import { countryEn } from '@/utils/webinarsI18n';
+import { SOCIAL_STR, periodLabelOf, countryName } from '@/utils/socialI18n';
+import { dictOf } from '@/utils/lang';
 import { fmt, num, computeDelta } from '@/utils/format';
 import { isQuarterPeriod, periodItems, periodDelta, periodText } from '@/utils/periodWording';
 import { InsightsPanel } from '@/components/shared/InsightsPanel';
@@ -38,18 +37,17 @@ import { lgCols } from '@/utils/gridCols';
 //  únicos ni ER de página — esos indicadores no se muestran acá.
 // ════════════════════════════════════════════════════════════════
 export function CountryView({ account, country, period, lang = 'es' }) {
-  const t = SOCIAL_STR[lang];
-  const en = lang === 'en';
+  const t = dictOf(SOCIAL_STR, lang);
   const cfg = getSegConfig(account);
   const cInfo = cfg?.countries.find((c) => c.id === country);
   // Nombre del país en el idioma del reporte (el seed lo guarda en español).
-  const name = en ? countryEn(cInfo?.name ?? country) : (cInfo?.name ?? country);
+  const name = countryName(cInfo?.name ?? country, lang);
   const d = useMemo(() => getSegCountry(account, country, period), [account, country, period]);
   const prev = useMemo(() => getPrevSegCountry(account, country, period), [account, country, period]);
   const tot = useMemo(() => getSegMonthTotals(account, period), [account, period]);
   const folBase = useMemo(() => getSegFolBase(account, country), [account, country]);
   const crm = usePillarCrm('social', account, period, country);
-  const mesLabel = en ? ML_EN[period] ?? ML[period] ?? period : ML[period] || period;
+  const mesLabel = periodLabelOf(period, lang);
 
   const hasPosts = d && d.np > 0;
   const hasAudience = d && (d.vis > 0 || folBase > 0);
@@ -60,22 +58,17 @@ export function CountryView({ account, country, period, lang = 'es' }) {
         <NoDataScreen
           lang={lang}
           detail={
-            en ? (
-              <>
-                No posts tagged for <strong>{name}</strong> in <strong>{mesLabel}</strong> on the {cfg?.label} account,
-                and no audience-by-location data for the country.
-              </>
-            ) : (
-              <>
-                No hay publicaciones etiquetadas para <strong>{name}</strong> en{' '}
-                <strong>{mesLabel}</strong> en la cuenta de {cfg?.label}, ni datos de
-                audiencia por ubicación para el país.
-              </>
-            )
+            <>
+              {t.cNoData(cfg?.label)[0]}
+              <strong>{name}</strong>
+              {t.cNoData(cfg?.label)[1]}
+              <strong>{mesLabel}</strong>
+              {t.cNoData(cfg?.label)[2]}
+            </>
           }
-          hint={<>{en ? `Country attribution is done by hashtag (${cInfo?.tag})` : `La atribución por país se hace por hashtag (${cInfo?.tag})`}</>}
+          hint={<>{t.cHashHint(cInfo?.tag)}</>}
         />
-        <Glossary keys={en ? 'socialEn' : 'social'} />
+        <Glossary keys={t.glossaryKey} />
       </>
     );
   }
@@ -146,30 +139,8 @@ export function CountryView({ account, country, period, lang = 'es' }) {
       </div>
 
       <div className="mb-5 rounded-cu border border-cu-border border-l-4 border-l-cu-cyan bg-cu-cyan/[0.05] px-5 py-3.5 text-[11.5px] leading-relaxed text-cu-dgrey">
-        {en ? (
-          <>
-            <strong className="text-cu-dblue">How this country report is built:</strong>{' '}
-            each post is attributed to {name} by hashtag ({cInfo?.tag}) or country
-            mention; content metrics are those posts' accumulated figures at export time
-            {tot?.un ? (
-              <> ({tot.un} regional {tot.un === 1 ? 'post' : 'posts'} of the {isQuarterPeriod(period) ? 'quarter' : 'month'} not attributed to any country)</>
-            ) : null}
-            . LinkedIn does not segment {isQuarterPeriod(period) ? 'new quarterly followers' : 'new monthly followers'} or unique visitors by
-            country, so those indicators only exist at the {cfg.label} level.
-          </>
-        ) : (
-          <>
-            <strong className="text-cu-dblue">Cómo se arma este reporte por país:</strong>{' '}
-            cada publicación se atribuye a {name} por hashtag ({cInfo?.tag}) o mención de
-            país; las métricas de contenido son las acumuladas de esos posts al momento del
-            export
-            {tot?.un ? (
-              <> ({tot.un} {tot.un === 1 ? 'publicación regional' : 'publicaciones regionales'} {isQuarterPeriod(period) ? 'del trimestre' : 'del mes'} {tot.un === 1 ? 'no se atribuye' : 'no se atribuyen'} a ningún país)</>
-            ) : null}
-            . LinkedIn no segmenta por país los seguidores nuevos {isQuarterPeriod(period) ? 'del trimestre' : 'del mes'} ni los visitantes
-            únicos, por eso esos indicadores solo existen a nivel {cfg.label}.
-          </>
-        )}
+        <strong className="text-cu-dblue">{t.cMethodTitle}</strong>{' '}
+        {t.cMethod({ name, tag: cInfo?.tag, un: tot?.un || 0, q: isQuarterPeriod(period), label: cfg.label })}
       </div>
 
       <Glossary keys={t.glossaryKey} />

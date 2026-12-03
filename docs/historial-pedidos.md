@@ -1770,3 +1770,15 @@
 > EN el modo oscuro en la website tiene mas sentido que los logos de ps y cu esten los blancos. Avisame si no los tenes y te los mando
 
 (En el repo solo estaban las versiones de color: se pidieron las blancas. El equipo las mandó el mismo día — Control Union y Peterson Solutions en PNG blanco con fondo transparente — y se conectaron al modo oscuro.)
+
+
+**#147** (3/12/2026)
+
+> Por otro lado necesito armar links dinámicos que se actualizen en tiempo real porcada nueva infromación para uso externo para que los clientes donde pueden acceder a sus vistas concretas de Social Media y filtrar por periodo. Necesito un link por cada vista dentro de cada cuenta/region. 
+> Por ejemplo en "cu latinoamerica" una para cada pais (argentina,brasil, etc).
+> Podran descargar el reporte desde ahi
+>
+> El link externo como tal proporcionameló a la izquierda  de las botoneras de cambios de idioma a modo de boton para copiar rapidamente. Y el idioma que va a estar puesto por default en cada URL, vamos a decir, o link dinámico como quiera llamarle, de cada cliente, va a tener que tener coherencia con el país con el que estamos alojados. Por ejemplo, en casos como USA y Canadá, el reporte estaría en inglés, en el link. Casos como Brasil y Portugal, el reporte estaría en portugués. Y casos como países de Latinoamérica estarían en español.
+
+(Respuestas del equipo: portugués en dos variantes, Brasil y Portugal; idiomas por cuenta como se propusieron — ver `docs/DECISIONES.md` §24.)
+

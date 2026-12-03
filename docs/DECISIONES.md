@@ -876,3 +876,67 @@ cómo se armó el reporte.
 - El diálogo de descarga lista lo que el externo no trae. Lo oculto no se
   ve en el reporte, pero el HTML descargable lleva adentro el código de la
   app con sus datos, así que no es un mecanismo para datos confidenciales.
+
+
+## 24. Links externos de Social Media (y portugués)
+
+Pedido del equipo el 3/12/2026: «armar links dinámicos que se actualicen en
+tiempo real por cada nueva información para uso externo, para que los
+clientes puedan acceder a sus vistas concretas de Social Media y filtrar por
+período. Un link por cada vista dentro de cada cuenta/región» (en CU
+Latinoamérica, uno por país), con descarga, y el idioma del link según el
+país: USA y Canadá en inglés, Brasil y Portugal en portugués, Latinoamérica
+en español.
+
+- **Qué es un link**: `/s/<token>/`. Uno por vista: la general de cada
+  cuenta de Social y uno por país en las cuentas segmentadas (CU
+  Latinoamérica, CU North America, PS Iberia & Americas). Hoy son 20
+  (`src/constants/shareLinks.js`). El token es aleatorio de 22 caracteres:
+  no se puede adivinar el de otra cuenta. No se cambia (rompería el link del
+  cliente); para revocar uno, se cambia su token y se avisa.
+- **«Tiempo real»**: no hay backend, así que el link se actualiza con cada
+  deploy (el build regenera las 20 páginas con los datos vigentes). Cargar un
+  mes nuevo y publicar = el cliente lo ve en su link. La página dice «Datos
+  actualizados al …» (fecha del deploy).
+- **Qué ve el cliente**: la vista de uso externo (sin Plan de Acción ni
+  Próximos Pasos, como el descargable externo), un filtro de período con
+  solo los períodos con datos de esa vista (meses, más reciente primero;
+  trimestres; Resumen del Año si hay publicaciones), la botonera ES / EN /
+  PT y «Descargar». Abre en el último mes con datos.
+- **Idioma por defecto** (decidido con el equipo): español para CU
+  Latinoamérica (general, Argentina, Chile, Perú, México, Ecuador), CU
+  España, CU Norte, PS Iberia & Americas (general y Argentina) y TLR Perú;
+  inglés para CU North America (general, USA, Canadá), Peterson Solutions
+  (Global), PS Iberia & Americas · Estados Unidos y Biomass Energy Lab (sus
+  posteos son en inglés); portugués de Brasil para CU Latinoamérica · Brasil
+  y PS Iberia & Americas · Brasil; portugués de Portugal para CU Portugal.
+- **Portugués en dos variantes** (decisión del equipo): pt-BR y pt-PT, cada
+  país en la suya. El botón PT de cada link usa la variante de su país (CU
+  Portugal → pt-PT; el resto → pt-BR). Solo Social está traducido; la app
+  interna sigue en ES/EN.
+- **Aislamiento de datos**: cada página trae solo los datos de su vista. El
+  link de un país no trae los números de la cuenta (solo su nombre y la base
+  de cálculo `_tot` que usa la nota metodológica), ni los insights escritos
+  a mano (`ai`), ni el benchmark de competidores. El JS de los links se
+  compila aparte (`vite.share.config.js`) y no incluye el seed ni la lista de
+  tokens: cada módulo de `src/data/` se reemplaza por uno que lee los datos
+  de la página. La descarga desde el link es esa misma página autocontenida
+  (funciona offline, con el filtro de período y la botonera). Un test
+  (`shareLinks.test.js`) verifica, link por link, que no viaje nada de otra
+  cuenta.
+- **Límite conocido (no es nuevo)**: la app interna, en el mismo dominio,
+  tiene todos los datos de todas las cuentas en su JS público y la
+  contraseña se valida en el navegador. Quien conozca la URL raíz y sepa
+  inspeccionar el JS puede ver todo. Los links no agregan exposición, pero
+  le muestran el dominio al cliente. Si hace falta cerrarlo de verdad: un
+  segundo proyecto de Vercel que publique solo `dist/s/` en otro dominio, o
+  protección del lado del servidor. Lo mismo vale para los HTML descargados
+  de la app (llevan el bundle completo); los descargados desde un link no.
+- **Botón en la app**: «Copiar link externo», a la izquierda de la botonera
+  de idioma de Social (vista general, cada país y Resumen del Año). Copia el
+  link de la vista que se está mirando (cuenta + país), sea cual sea el
+  período: el período lo elige el cliente adentro.
+- **Build**: `npm run build` = build de la app + build de los links +
+  `scripts/share/build_share_pages.mjs` (una página por link en `dist/s/`).
+  `vercel.json` fija ese comando y reescribe `/s/<token>` a la página.
+

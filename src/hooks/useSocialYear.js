@@ -17,7 +17,7 @@ function compute(account) {
 export function useSocialYear(account) {
   const [state, setState] = useState(() => compute(account));
   useEffect(() => {
-    if (EMBED) return;
+    if (EMBED?.snapshot) return;
     setState(compute(account));
   }, [account]);
   return state;

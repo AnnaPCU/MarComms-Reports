@@ -612,6 +612,18 @@ Env vars (`.env.local`): solo `VITE_SHARED_PASSWORD` (opcional; default
   `metricas/email-marketing/_procesados/2026-10-ifpa/` (se subió como
   `AAAA-MM-2026-10-IFPA-CAMPAIGN`).
 
+- **Links externos de Social Media + portugués** (3/12/2026): 20 links
+  `/s/<token>/` (uno por vista: general de cada cuenta y cada país de CU
+  Latinoamérica, CU North America y PS Iberia & Americas), uso externo, con
+  filtro de período, botonera ES/EN/PT y descarga; se regeneran en cada
+  deploy. Idioma por defecto según el país; portugués en dos variantes
+  (pt-BR y pt-PT, solo Social). Cada página lleva solo sus datos (bundle
+  aparte, sin seed ni tokens). Botón «Copiar link externo» en la app, a la
+  izquierda de la botonera de idioma. Lista de links:
+  `src/constants/shareLinks.js`; criterios en `docs/DECISIONES.md` §24.
+  Límite conocido: la app interna sigue con todos los datos en su JS
+  público (no es nuevo).
+
 - **Logos blancos de CU y Peterson en modo oscuro** (1/12/2026): versiones
   blancas oficiales que pasó el equipo, en `public/`; el header las usa con
   el tema oscuro (como el de MarComms). Los descargables siguen en claro,

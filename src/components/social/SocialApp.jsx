@@ -1,11 +1,12 @@
 import { useMemo, useEffect } from 'react';
 import { listAccounts, getSegConfig } from '@/services/socialService';
-import { countryEn } from '@/utils/webinarsI18n';
 import { useSocialMonthly } from '@/hooks/useSocialMonthly';
-import { ML, MO } from '@/data/socialSeed';
+import { MO } from '@/data/socialSeed';
 import { monthHasData } from '@/utils/hasData';
 import { genMonthlyInsights, genSocialConclusions, genSocialNextSteps } from '@/utils/socialInsights';
-import { SOCIAL_STR, ML_EN } from '@/utils/socialI18n';
+import { SOCIAL_STR, periodLabelOf, countryName } from '@/utils/socialI18n';
+import { dictOf } from '@/utils/lang';
+import { SocialLangBar, socialLangs } from '@/components/social/SocialLangBar';
 import { fmt, num, computeDelta } from '@/utils/format';
 import { isQuarterPeriod, periodItems, periodDelta, periodText } from '@/utils/periodWording';
 import { InsightsPanel } from '@/components/shared/InsightsPanel';
@@ -31,7 +32,8 @@ import { useReportLang } from '@/hooks/useReportLang';
 import { usePersistentState } from '@/utils/persist';
 
 // Vista del pilar Social Media (LinkedIn).
-// Idioma base español; toggle EN disponible (también en el descargable).
+// Idioma base español; toggle EN disponible (también en el descargable) y PT
+// en los links externos.
 // `country` (opcional) fija el país de una cuenta segmentada desde afuera
 // (vista por cliente): el reporte es el de ese país y el selector se oculta.
 export function SocialApp({ account, period, country: forcedCountry = null }) {
@@ -39,9 +41,10 @@ export function SocialApp({ account, period, country: forcedCountry = null }) {
     () => listAccounts().find((a) => a.id === account)?.name ?? '',
     [account],
   );
-  const [lang, setLang] = useReportLang('es');
-  const t = SOCIAL_STR[lang];
-  const periodLabel = lang === 'en' ? ML_EN[period] ?? ML[period] ?? period : ML[period] || period;
+  const langs = socialLangs();
+  const [lang, setLang] = useReportLang('es', langs);
+  const t = dictOf(SOCIAL_STR, lang);
+  const periodLabel = periodLabelOf(period, lang);
 
   // Hook reactivo (seed local o Supabase + realtime). Se llama siempre,
   // antes de cualquier return, por las reglas de hooks.
@@ -76,15 +79,7 @@ export function SocialApp({ account, period, country: forcedCountry = null }) {
   const showCountrySel = isSeg && !isEmbedReport() && !forcedCountry;
 
   const langToggle = (
-    <SegmentedControl
-      value={lang}
-      onChange={setLang}
-      size="sm"
-      options={[
-        { id: 'es', label: 'ES' },
-        { id: 'en', label: 'EN' },
-      ]}
-    />
+    <SocialLangBar account={account} country={isSeg ? country : 'all'} lang={lang} setLang={setLang} langs={langs} />
   );
 
   const countrySelector = (
@@ -97,7 +92,7 @@ export function SocialApp({ account, period, country: forcedCountry = null }) {
           size="sm"
           options={[
             { id: 'all', label: segCfg.label },
-            ...segCfg.countries.map((c) => ({ id: c.id, label: lang === 'en' ? countryEn(c.name) : c.name })),
+            ...segCfg.countries.map((c) => ({ id: c.id, label: countryName(c.name, lang) })),
           ]}
         />
       ) : (
@@ -139,7 +134,7 @@ export function SocialApp({ account, period, country: forcedCountry = null }) {
                   size="sm"
                   options={[
                     { id: 'all', label: segCfg.label },
-                    ...segCfg.countries.map((c) => ({ id: c.id, label: lang === 'en' ? countryEn(c.name) : c.name })),
+                    ...segCfg.countries.map((c) => ({ id: c.id, label: countryName(c.name, lang) })),
                   ]}
                 />
               </div>
@@ -154,7 +149,7 @@ export function SocialApp({ account, period, country: forcedCountry = null }) {
   if (loading) {
     return (
       <div className="flex animate-fade-in items-center justify-center py-24 text-[13px] text-cu-grey">
-        Cargando datos…
+        {t.loading}
       </div>
     );
   }
@@ -176,27 +171,22 @@ export function SocialApp({ account, period, country: forcedCountry = null }) {
         <NoDataScreen
           lang={lang}
           detail={
-            lang === 'en' ? (
-              <>
-                No data imported for <strong>{accName}</strong> for <strong>{periodLabel}</strong>. Import the
-                matching LinkedIn Analytics export to see it here.
-              </>
-            ) : (
-              <>
-                No hay datos importados de <strong>{accName}</strong> para{' '}
-                <strong>{ML[period] || period}</strong>. Importá el archivo
-                correspondiente desde LinkedIn Analytics para verlos acá.
-              </>
-            )
+            <>
+              {t.noData[0]}
+              <strong>{accName}</strong>
+              {t.noData[1]}
+              <strong>{periodLabel}</strong>
+              {t.noData[2]}
+            </>
           }
           hint={
             <>
-              {lang === 'en' ? 'Last month with real data: ' : 'Último mes con datos reales: '}
-              <span className="font-bold text-cu-cyan">{lang === 'en' ? ML_EN[MO[MO.length - 1]] ?? ML[MO[MO.length - 1]] : ML[MO[MO.length - 1]]}</span>
+              {t.noDataHint}
+              <span className="font-bold text-cu-cyan">{periodLabelOf(MO[MO.length - 1], lang)}</span>
             </>
           }
         />
-        <Glossary keys={lang === 'en' ? 'socialEn' : 'social'} />
+        <Glossary keys={t.glossaryKey} />
       </>
     );
   }

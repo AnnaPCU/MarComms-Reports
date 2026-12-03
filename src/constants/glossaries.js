@@ -34,6 +34,34 @@ export const GLOSSARIES = {
     ],
   },
 
+  // Versión en portugués de Brasil del glosario Social.
+  socialPtBR: {
+    title: 'Glossário — Social Media',
+    entries: [
+      { term: 'Impressões', def: 'Quantidade de vezes que as publicações foram exibidas no feed do LinkedIn, incluindo visualizações repetidas.' },
+      { term: 'Engagement Rate (ER)', def: 'Porcentagem de interações (reações, comentários, cliques) sobre as impressões. Mede o quanto o conteúdo é relevante para a audiência.' },
+      { term: 'Cliques', def: 'Quantidade total de cliques nas publicações: links, “ver mais”, perfil ou multimídia.' },
+      { term: 'Visitas únicas ao perfil', def: 'Visitantes únicos que acessaram o perfil da conta. É usado como indicador indireto de interesse, já que o LinkedIn não exporta “conversões”.' },
+      { term: 'Novos seguidores', def: 'Seguidores líquidos conquistados pela conta durante o período.' },
+      { term: 'Publicações', def: 'Quantidade de publicações feitas pela conta durante o período.' },
+      { term: 'Pilar ESG', def: 'Classificação de cada publicação de acordo com seu eixo: Ambiental (E), Social (S) ou Governança (G).' },
+    ],
+  },
+
+  // Versión en portugués de Portugal del glosario Social.
+  socialPtPT: {
+    title: 'Glossário — Social Media',
+    entries: [
+      { term: 'Impressões', def: 'Número de vezes que as publicações foram apresentadas no feed do LinkedIn, incluindo visualizações repetidas.' },
+      { term: 'Engagement Rate (ER)', def: 'Percentagem de interações (reações, comentários, cliques) sobre as impressões. Mede o grau de relevância do conteúdo para a audiência.' },
+      { term: 'Cliques', def: 'Número total de cliques nas publicações: ligações, “ver mais”, perfil ou multimédia.' },
+      { term: 'Visitas únicas ao perfil', def: 'Visitantes únicos que acederam ao perfil da conta. Utiliza-se como indicador indireto de interesse, dado que o LinkedIn não exporta “conversões”.' },
+      { term: 'Novos seguidores', def: 'Seguidores líquidos ganhos pela conta durante o período.' },
+      { term: 'Publicações', def: 'Número de publicações feitas pela conta durante o período.' },
+      { term: 'Pilar ESG', def: 'Classificação de cada publicação segundo o respetivo eixo: Ambiental (E), Social (S) ou Governação (G).' },
+    ],
+  },
+
   paid: {
     title: 'Glosario — Paid Media',
     note: '<strong>El presupuesto solo se consume cuando alguien hace clic en el anuncio.</strong> Que el anuncio se muestre (una "impresión") no cuesta nada: si un anuncio aparece 100 veces y una sola persona le hace clic, se paga únicamente ese clic. Por eso puede haber miles de impresiones con muy poco gasto.<br /><strong>¿Y cuánto cuesta cada clic?</strong> No es un precio fijo: funciona como una subasta. El precio depende de cuántos anunciantes están pagando por la misma palabra clave. Si nadie más la paga, el clic sale barato; cuantos más competidores compran esa misma palabra, más caro se vuelve el clic. Por eso el CPC varía entre campañas y entre meses.',

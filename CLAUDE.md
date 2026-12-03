@@ -90,6 +90,11 @@ suficiente". Nunca inventar, estimar ni rellenar números.**
   de insights reciben `lang`. Al descargar se elige el idioma principal del
   archivo (viaja en `__REPORT_EMBED__.lang`), y adentro el toggle sigue andando.
 - **Todo texto visible nuevo se agrega en los dos idiomas.**
+- **Social Media además tiene portugués** en dos variantes, **pt-BR** y
+  **pt-PT** (para los links externos de Brasil y Portugal): todo texto
+  visible nuevo de Social va en **es, en, pt-BR y pt-PT** (`src/utils/lang.js`:
+  `tr(lang)(es, en, br, pt)` y `dictOf`). En la app interna la botonera de
+  Social sigue en ES/EN; PT aparece en los links externos y sus descargas.
 - Formato numérico: es-AR en español (`1.234,56`), en-US en inglés.
 
 ### 3. Marca
@@ -164,6 +169,15 @@ Orden común en todos los pilares: **Insights (Plan de Acción)** → **KPIs** �
   en `constants/crm.js`): el indicador destacado es Conversiones. Al sumar una cuenta o
   un cliente, mapear sus entidades de HubSpot (`constants/crm.js`,
   `crmEntities` en `clients.js`). Criterios en `docs/DECISIONES.md` §14.
+- **Links externos de Social** (`/s/<token>/`): un link por vista (la
+  general de cada cuenta y cada país de las cuentas segmentadas), para
+  mandarle al cliente. Uso externo, filtro de período, botonera ES/EN/PT y
+  descarga. Se regeneran en cada deploy con los datos vigentes. Cada página
+  lleva **solo los datos de su vista** (el bundle del link no trae el seed).
+  En la app, «Copiar link externo» va a la izquierda de la botonera de
+  idioma. Al sumar una cuenta o un país a Social, agregar su link en
+  `src/constants/shareLinks.js` (un test avisa). Criterios en
+  `docs/DECISIONES.md` §24.
 - Reutilizar los componentes de `src/components/shared/` (KpiCard, ChartCard,
   Funnel, InsightsPanel, PerformancePanels, SectionHeader, Glossary) para que la
   estética se mantenga uniforme entre pilares.
@@ -185,7 +199,7 @@ Orden común en todos los pilares: **Insights (Plan de Acción)** → **KPIs** �
 ```bash
 npm run lint      # eslint sobre src/
 npx vitest run    # tests de funciones puras
-npm run build     # genera dist/
+npm run build     # genera dist/ (app + links externos de Social en dist/s/)
 npm run preview   # sirve el build para revisarlo en el navegador
 ```
 

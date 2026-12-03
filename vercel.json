@@ -1,4 +1,11 @@
 {
+  "buildCommand": "npm run build",
+  "rewrites": [
+    {
+      "source": "/s/:token",
+      "destination": "/s/:token/index.html"
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

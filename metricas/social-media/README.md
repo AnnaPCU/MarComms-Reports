@@ -49,6 +49,8 @@ social-media/
    aparece en el selector aunque esté cargado). La vista abre sola en el
    mes más reciente con datos.
 4. Verifica los reportes en el navegador, deploya a producción y mueve la
-   carpeta del mes a `_procesados/`.
+   carpeta del mes a `_procesados/`. Los links externos de los clientes
+   (`/s/<token>/`) se regeneran solos en ese deploy con el mes nuevo. Si se
+   suma una cuenta o un país, agregar su link en `src/constants/shareLinks.js`.
 
 Pedido típico: **«Procesá las métricas nuevas de Social Media»**.

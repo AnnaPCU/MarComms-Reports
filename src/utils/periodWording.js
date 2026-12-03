@@ -34,6 +34,17 @@ const EN = [
   [/a monthly figure/g, 'a quarterly figure'],
 ];
 
+// Portugués (pt-BR y pt-PT): mismas frases en las dos variantes.
+const PT = [
+  [/mês anterior/g, 'trimestre anterior'],
+  [/mês ant\./g, 'trim. ant.'],
+  [/o próximo mês/g, 'o próximo trimestre'],
+  [/mês a mês/g, 'trimestre a trimestre'],
+  [/\bdo mês/g, 'do trimestre'], // sin \b final: «ê» no es letra para \b
+  [/\bno mês/g, 'no trimestre'],
+  [/\bum dado do mês/g, 'um dado do trimestre'],
+];
+
 const ES_FLIGHT = [
   [/mes anterior/g, 'período anterior'],
   [/el próximo mes/g, 'el próximo período'],
@@ -50,7 +61,7 @@ const EN_FLIGHT = [
 ];
 
 function table(periodId, lang) {
-  if (isQuarterPeriod(periodId)) return lang === 'en' ? EN : ES;
+  if (isQuarterPeriod(periodId)) return lang === 'en' ? EN : lang === 'pt-BR' || lang === 'pt-PT' ? PT : ES;
   if (isFlightPeriod(periodId)) return lang === 'en' ? EN_FLIGHT : ES_FLIGHT;
   return null;
 }

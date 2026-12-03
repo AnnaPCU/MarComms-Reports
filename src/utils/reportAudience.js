@@ -13,6 +13,13 @@ export function getReportCurrency() {
   return e?.currency ?? null;
 }
 
+// Link externo de Social (/s/<token>/ o su descarga): { token, account,
+// country, lang, ptVariant, … } o null. Ver src/share/.
+export function getShare() {
+  const e = typeof window !== 'undefined' ? window.__REPORT_EMBED__ : null;
+  return e?.share ?? null;
+}
+
 // ¿Estamos dentro de un HTML descargado (embed)?
 // El descargable muestra TODO el contenido de una vez (sin toggles de vista),
 // para que el archivo entregue el reporte completo.

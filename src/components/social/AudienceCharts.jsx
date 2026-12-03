@@ -13,12 +13,15 @@ import {
 } from 'recharts';
 import { ChartCard } from '@/components/shared/ChartCard';
 import { PAL, CU, CHART_TOOLTIP } from '@/constants/brand';
-import { SOCIAL_STR } from '@/utils/socialI18n';
+import { SOCIAL_STR, audLabel } from '@/utils/socialI18n';
+import { dictOf, localeOf } from '@/utils/lang';
 
 export function AudienceCharts({ audience, lang = 'es' }) {
-  const { seniority, jobFunction } = audience;
-  const t = SOCIAL_STR[lang];
-  const locale = lang === 'en' ? 'en-US' : 'es-AR';
+  // Etiquetas del export (en español) traducidas al idioma del reporte.
+  const seniority = audience.seniority.map((x) => ({ ...x, l: audLabel(x.l, lang) }));
+  const jobFunction = audience.jobFunction.map((x) => ({ ...x, l: audLabel(x.l, lang) }));
+  const t = dictOf(SOCIAL_STR, lang);
+  const locale = localeOf(lang);
   return (
     <div className="mb-5 grid grid-cols-1 gap-3 lg:grid-cols-2">
       <ChartCard title={t.chSenTitle} subtitle={t.chSenSub}>

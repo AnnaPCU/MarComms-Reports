@@ -11,8 +11,9 @@ import { Glossary } from '@/components/shared/Glossary';
 import { isExternalReport } from '@/utils/reportAudience';
 import { EXEC_STR } from '@/utils/annualI18n';
 import { buildExecReview } from '@/utils/execReview';
+import { SOCIAL_STR } from '@/utils/socialI18n';
+import { tr, dictOf, isPt, localeOf } from '@/utils/lang';
 
-const numEs = (v) => Number(v || 0).toLocaleString('es-AR');
 const pct1 = (v) => Number(v || 0).toFixed(1) + '%';
 
 const TREND_CLS = {
@@ -25,8 +26,11 @@ const TREND_CLS = {
 // KPIs con contexto, audiencia, contenido, qué funcionó y recomendaciones).
 // Convive con la vista estándar; la elige quien lee el reporte.
 export function ExecutiveReview({ series, accName, lang }) {
-  const t = EXEC_STR[lang];
-  const en = lang === 'en';
+  const t = dictOf(EXEC_STR, lang);
+  const L = tr(lang);
+  // ES y EN mantienen miles en es-AR (como siempre); PT usa su locale.
+  const loc = isPt(lang) ? localeOf(lang) : 'es-AR';
+  const numEs = (v) => Number(v || 0).toLocaleString(loc);
   const d = useMemo(() => buildExecReview(series, lang), [series, lang]);
   if (!d) return null;
 
@@ -127,7 +131,7 @@ export function ExecutiveReview({ series, accName, lang }) {
           {d.followersNow != null && (
             <KpiCard label={t.folNowLabel} value={`~${numEs(d.followersNow)}`} footnote={t.folNowFoot} />
           )}
-          <KpiCard label={t.folTotalLabel} value={`+${numEs(d.totalFol)}`} accent="green" footnote={`${d.monthsCount} ${en ? 'months' : 'meses'}`} />
+          <KpiCard label={t.folTotalLabel} value={`+${numEs(d.totalFol)}`} accent="green" footnote={`${d.monthsCount} ${L('meses', 'months', 'meses')}`} />
         </div>
       </div>
 
@@ -202,7 +206,7 @@ export function ExecutiveReview({ series, accName, lang }) {
                   ) : (
                     <span className="block max-w-[300px] truncate text-[12px] font-medium text-cu-dblue" title={p.t}>{p.t}</span>
                   )}
-                  <span className="text-[10px] text-cu-grey">{p.month} · {numEs(p.imp)} {en ? 'impressions' : 'impresiones'}</span>
+                  <span className="text-[10px] text-cu-grey">{p.month} · {numEs(p.imp)} {L('impresiones', 'impressions', 'impressões')}</span>
                 </td>
                 <td className="px-3 py-2.5 text-[12px] font-bold tabular-nums text-cu-cyan">{pct1(p.er)}</td>
                 <td className="px-3 py-2.5 text-[12px] tabular-nums text-cu-dgrey">{numEs(p.clk)}</td>
@@ -256,7 +260,7 @@ export function ExecutiveReview({ series, accName, lang }) {
 
       <p className="mb-4 text-[10px] italic leading-relaxed text-cu-grey">{t.dataNote}</p>
 
-      <Glossary keys={en ? 'socialEn' : 'social'} />
+      <Glossary keys={dictOf(SOCIAL_STR, lang).glossaryKey} />
     </div>
   );
 }

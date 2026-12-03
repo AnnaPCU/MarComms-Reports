@@ -6,7 +6,7 @@
   "description": "Dashboard multi-pilar de analytics de marketing — Control Union",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && vite build -c vite.share.config.js && node scripts/share/build_share_pages.mjs",
     "preview": "vite preview",
     "test": "vitest run",
     "lint": "eslint src"
