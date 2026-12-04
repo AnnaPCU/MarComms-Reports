@@ -178,6 +178,22 @@ export const PAID_DB = {
         analysis:
           'Octubre completo. Frente a septiembre, 3.440 impresiones (+29%) y 202 clics (+34%), con 371.329,34 ARS invertidos. Textile lideró en alcance (1.163 impresiones) y en clics (60), con el CPC más bajo de la cuenta (1.152,46 ARS). Bioenergía tuvo un CTR de 9,22% y Biomasa el mejor (21,15%) sobre 52 impresiones. GMP+ tuvo 3 impresiones sin clics. Sin conversiones en el mes. Total: 3.440 impresiones, 202 clics y 371.329,34 ARS.',
       },
+      m11: {
+        channel: 'Google Ads Search',
+        objetivo: 'Generación de leads',
+        totals: { impressions: 2328, clicks: 151, ctr: 6.49, cpc: 1858.16, cost: 280581.71, currency: 'ARS', conversions: 1, convRate: 0.66, costPerConv: 280581.71 },
+        campaigns: [
+          { name: 'Bioenergía', impressions: 285, clicks: 20, ctr: 7.02, cpc: 2967.41, cost: 59348.11, conversions: 0, convRate: 0, costPerConv: 0 },
+          { name: 'Forestal', impressions: 301, clicks: 33, ctr: 10.96, cpc: 1728.27, cost: 57033.05, conversions: 0, convRate: 0, costPerConv: 0 },
+          { name: 'Smeta', impressions: 940, clicks: 35, ctr: 3.72, cpc: 1610.05, cost: 56351.8, conversions: 1, convRate: 2.86, costPerConv: 56351.8 },
+          { name: 'Textile', impressions: 619, clicks: 39, ctr: 6.3, cpc: 1392.45, cost: 54305.66, conversions: 0, convRate: 0, costPerConv: 0 },
+          { name: 'Plásticos', impressions: 132, clicks: 17, ctr: 12.88, cpc: 2243.42, cost: 38138.2, conversions: 0, convRate: 0, costPerConv: 0 },
+          { name: 'Biomasa', impressions: 31, clicks: 6, ctr: 19.35, cpc: 2277.42, cost: 13664.54, conversions: 0, convRate: 0, costPerConv: 0 },
+          { name: 'GMP+', impressions: 20, clicks: 1, ctr: 5, cpc: 1740.35, cost: 1740.35, conversions: 0, convRate: 0, costPerConv: 0 },
+        ],
+        analysis:
+          'Noviembre completo. Frente a octubre, 2.328 impresiones (−32%) y 151 clics (−25%), con 280.581,71 ARS invertidos; el CTR de la cuenta subió de 5,87% a 6,49%. Smeta tuvo el mayor alcance (940 impresiones) y aportó la única conversión del mes (56.351,80 ARS por lead). Forestal sumó la mayor cantidad de clics (33, CTR 10,96%) y Plásticos y Biomasa superaron el 12% de CTR sobre volumen chico (132 y 31 impresiones). GMP+ tuvo 20 impresiones y 1 clic. Total: 2.328 impresiones, 151 clics y 280.581,71 ARS.',
+      },
     },
   },
 
@@ -285,6 +301,24 @@ export const PAID_DB = {
         analysis:
           'Octubre completo. Frente a septiembre, 9.770 impresiones (+46%) y 417 clics (+53%), con 575.167,34 ARS invertidos. Una sola conversión en el mes, de Plásticos (67.316,39 ARS por lead), contra seis en septiembre. CAEs sostuvo el mayor alcance (3.430 impresiones, 80 clics) con el CTR más bajo de la cuenta (2,33%). Biomasa tuvo el mejor CTR (16,67%) sobre 138 impresiones, y Bioenergía y Plásticos también superaron el 7%. El gasto se repartió parejo: siete de las nueve campañas invirtieron entre 67.000 y 70.000 ARS. Total: 9.770 impresiones, 417 clics y 575.167,34 ARS.',
       },
+      m11: {
+        channel: 'Google Ads Search',
+        objetivo: 'Generación de leads',
+        totals: { impressions: 7378, clicks: 353, ctr: 4.78, cpc: 1351.82, cost: 477192.94, currency: 'ARS', conversions: 0, convRate: 0, costPerConv: 0 },
+        campaigns: [
+          { name: 'CAEs', impressions: 2811, clicks: 68, ctr: 2.42, cpc: 962.53, cost: 65452.14, conversions: 0, convRate: 0, costPerConv: 0 },
+          { name: 'Bioenergía', impressions: 242, clicks: 35, ctr: 14.46, cpc: 1646.73, cost: 57635.54, conversions: 0, convRate: 0, costPerConv: 0 },
+          { name: 'Smeta', impressions: 708, clicks: 54, ctr: 7.63, cpc: 1046.56, cost: 56514.34, conversions: 0, convRate: 0, costPerConv: 0 },
+          { name: 'Textile', impressions: 947, clicks: 61, ctr: 6.44, cpc: 924.09, cost: 56369.51, conversions: 0, convRate: 0, costPerConv: 0 },
+          { name: 'Forestal', impressions: 946, clicks: 51, ctr: 5.39, cpc: 1079.58, cost: 55058.55, conversions: 0, convRate: 0, costPerConv: 0 },
+          { name: 'IFS', impressions: 1155, clicks: 32, ctr: 2.77, cpc: 1690.3, cost: 54089.6, conversions: 0, convRate: 0, costPerConv: 0 },
+          { name: 'Plásticos', impressions: 318, clicks: 27, ctr: 8.49, cpc: 1810.94, cost: 48895.28, conversions: 0, convRate: 0, costPerConv: 0 },
+          { name: 'GMP+', impressions: 122, clicks: 8, ctr: 6.56, cpc: 5398.36, cost: 43186.85, conversions: 0, convRate: 0, costPerConv: 0 },
+          { name: 'Biomasa', impressions: 129, clicks: 17, ctr: 13.18, cpc: 2352.42, cost: 39991.13, conversions: 0, convRate: 0, costPerConv: 0 },
+        ],
+        analysis:
+          'Noviembre completo. Frente a octubre, 7.378 impresiones (−24%) y 353 clics (−15%), con 477.192,94 ARS invertidos; el CTR de la cuenta subió de 4,27% a 4,78%. CAEs sostuvo el mayor alcance (2.811 impresiones, 38% de la cuenta) y el mayor gasto (65.452,14 ARS), con el CTR más bajo (2,42%). Bioenergía (14,46%) y Biomasa (13,18%) tuvieron los mejores CTR, sobre 242 y 129 impresiones. Textile marcó el CPC más bajo (924,09 ARS). Sin conversiones en el mes (una en octubre). Total: 7.378 impresiones, 353 clics y 477.192,94 ARS.',
+      },
     },
   },
 
@@ -362,6 +396,20 @@ export const PAID_DB = {
         ],
         analysis:
           'Octubre completo. Frente a septiembre, 2.938 impresiones (+13%) y 174 clics (+64%): el CTR de la cuenta subió de 4,09% a 5,92%, con 422.068,04 ARS invertidos. Forestry concentró el 33% del gasto (139.101,72 ARS) y el mayor alcance (1.253 impresiones), con el CTR más bajo de la cuenta (4,15%). Aqua / Fisheries tuvo el mejor CTR (13,62%) sobre 213 impresiones. Sin conversiones en el mes (una en septiembre). Total: 2.938 impresiones, 174 clics y 422.068,04 ARS.',
+      },
+      m11: {
+        channel: 'Google Ads Search',
+        objetivo: 'Generación de leads',
+        totals: { impressions: 2037, clicks: 110, ctr: 5.4, cpc: 2692, cost: 296120.23, currency: 'ARS', conversions: 0, convRate: 0, costPerConv: 0 },
+        campaigns: [
+          { name: 'Forestry', impressions: 889, clicks: 41, ctr: 4.61, cpc: 2565.53, cost: 105186.75, conversions: 0, convRate: 0, costPerConv: 0 },
+          { name: 'Canada Gap', impressions: 341, clicks: 19, ctr: 5.57, cpc: 2903.31, cost: 55162.84, conversions: 0, convRate: 0, costPerConv: 0 },
+          { name: 'Smeta', impressions: 422, clicks: 24, ctr: 5.69, cpc: 2273.69, cost: 54568.47, conversions: 0, convRate: 0, costPerConv: 0 },
+          { name: 'Aqua / Fisheries', impressions: 156, clicks: 16, ctr: 10.26, cpc: 3197.63, cost: 51162.02, conversions: 0, convRate: 0, costPerConv: 0 },
+          { name: 'GLOBALG.A.P.', impressions: 229, clicks: 10, ctr: 4.37, cpc: 3004.02, cost: 30040.15, conversions: 0, convRate: 0, costPerConv: 0 },
+        ],
+        analysis:
+          'Noviembre completo. Frente a octubre, 2.037 impresiones (−31%) y 110 clics (−37%), con 296.120,23 ARS invertidos. Forestry concentró el 36% del gasto (105.186,75 ARS) y el mayor alcance (889 impresiones, 41 clics). Aqua / Fisheries tuvo el mejor CTR (10,26%) sobre 156 impresiones, con el CPC más alto de la cuenta (3.197,63 ARS). Sin conversiones en el mes. Total: 2.037 impresiones, 110 clics y 296.120,23 ARS.',
       },
     },
   },
@@ -454,6 +502,24 @@ export const PAID_DB = {
         analysis:
           'Octubre completo. Frente a septiembre, 20.239 impresiones (+19%) y 403 clics (+24%), con 445.686,95 ARS invertidos; el CTR de la cuenta siguió bajo (1,99%). SuSo - Agricultura regenerativa concentró el 45% de las impresiones (9.128) y 162 clics, con el CPC más bajo de la cuenta (425,01 ARS), y SuSe - Huella de carbono / GEI sumó 5.830 impresiones y 97 clics. SuSe - ESG / Reportes tuvo el mejor CTR (4,80%). Sin conversiones en el mes. Total: 20.239 impresiones, 403 clics y 445.686,95 ARS.',
       },
+      m11: {
+        channel: 'Google Ads Search',
+        objetivo: 'Generación de leads',
+        totals: { impressions: 13059, clicks: 332, ctr: 2.54, cpc: 1067.54, cost: 354424.69, currency: 'ARS', conversions: 0, convRate: 0, costPerConv: 0 },
+        campaigns: [
+          { name: 'Evento TecnoManí', startedOn: '2026-11-20', impressions: 935, clicks: 92, ctr: 9.84, cpc: 974.57, cost: 89660.07, conversions: 0, convRate: 0, costPerConv: 0 },
+          { name: 'Bioenergía / Biocombustibles', impressions: 1566, clicks: 43, ctr: 2.75, cpc: 1258.31, cost: 54107.21, conversions: 0, convRate: 0, costPerConv: 0 },
+          { name: 'SuSe - Huella de carbono / GEI', impressions: 3414, clicks: 54, ctr: 1.58, cpc: 823.11, cost: 44447.74, conversions: 0, convRate: 0, costPerConv: 0 },
+          { name: 'SuSo - Agricultura regenerativa', impressions: 5415, clicks: 85, ctr: 1.57, cpc: 512.66, cost: 43575.96, conversions: 0, convRate: 0, costPerConv: 0 },
+          { name: 'SuSe - ESG / Reportes', impressions: 796, clicks: 31, ctr: 3.89, cpc: 1379.34, cost: 42759.55, conversions: 0, convRate: 0, costPerConv: 0 },
+          { name: 'CeSu - Preparacion para certificaciones', impressions: 312, clicks: 7, ctr: 2.24, cpc: 4350.02, cost: 30450.16, conversions: 0, convRate: 0, costPerConv: 0 },
+          { name: 'SuSo - Abastecimiento sostenible', impressions: 282, clicks: 10, ctr: 3.55, cpc: 2454.79, cost: 24547.93, conversions: 0, convRate: 0, costPerConv: 0 },
+          { name: 'SuSe - Huella de agua', impressions: 125, clicks: 5, ctr: 4, cpc: 2581.32, cost: 12906.61, conversions: 0, convRate: 0, costPerConv: 0 },
+          { name: 'SuSo - Trazabilidad / EUDR', impressions: 214, clicks: 5, ctr: 2.34, cpc: 2393.89, cost: 11969.46, conversions: 0, convRate: 0, costPerConv: 0 },
+        ],
+        analysis:
+          'Noviembre completo, con Evento TecnoManí activa desde el 20 de noviembre (parcial). Frente a octubre, 13.059 impresiones (−35%) y 332 clics (−18%), con 354.424,69 ARS invertidos; el CTR de la cuenta subió de 1,99% a 2,54%. Evento TecnoManí fue la campaña de mayor gasto (89.660,07 ARS, 25% de la cuenta) y de más clics (92, CTR 9,84%) en sus días activos. SuSo - Agricultura regenerativa siguió con el mayor alcance (5.415 impresiones, 41% de la cuenta) y el CPC más bajo (512,66 ARS). Sin conversiones en el mes. Total: 13.059 impresiones, 332 clics y 354.424,69 ARS.',
+      },
     },
   },
 
@@ -497,6 +563,18 @@ export const PAID_DB = {
         analysis:
           'Octubre completo, con IFPA event activa desde el 7 de octubre (parcial). Frente a septiembre, 2.791 impresiones (+517%) y 182 clics (+469%), con 731.124,48 ARS invertidos. IFPA event hizo 1.722 impresiones y 129 clics (CTR 7,49%) y aportó la primera conversión de la cuenta (264.635,17 ARS por lead). Organic - USDA NOP sumó 1.058 impresiones y 52 clics, con el 62% del gasto (452.389,40 ARS) y un CPC de 8.699,80 ARS. Organic - PrimusGFS tuvo 11 impresiones y 1 clic. Total: 2.791 impresiones, 182 clics y 731.124,48 ARS.',
       },
+      m11: {
+        channel: 'Google Ads Search',
+        objetivo: 'Generación de leads',
+        totals: { impressions: 1197, clicks: 57, ctr: 4.76, cpc: 12794.46, cost: 729284.22, currency: 'ARS', conversions: 1, convRate: 1.75, costPerConv: 729284.22 },
+        campaigns: [
+          { name: 'Organic - USDA NOP', impressions: 956, clicks: 42, ctr: 4.39, cpc: 8481.34, cost: 356216.07, conversions: 1, convRate: 2.38, costPerConv: 356216.07 },
+          { name: 'Organic - PrimusGFS', impressions: 37, clicks: 4, ctr: 10.81, cpc: 46980.21, cost: 187920.85, conversions: 0, convRate: 0, costPerConv: 0 },
+          { name: 'Organic - Competidores USDA NOP', startedOn: '2026-11-10', impressions: 204, clicks: 11, ctr: 5.39, cpc: 16831.57, cost: 185147.3, conversions: 0, convRate: 0, costPerConv: 0 },
+        ],
+        analysis:
+          'Noviembre completo, sin actividad de IFPA event (la campaña del evento de octubre) y con Organic - Competidores USDA NOP activa desde el 10 de noviembre (parcial). Frente a octubre, 1.197 impresiones (−57%) y 57 clics (−69%), con 729.284,22 ARS invertidos: el CPC de la cuenta subió a 12.794,46 ARS. Organic - USDA NOP hizo 956 impresiones y 42 clics y aportó la única conversión del mes (356.216,07 ARS por lead). Organic - PrimusGFS invirtió 187.920,85 ARS en 4 clics (CPC 46.980,21 ARS) y Organic - Competidores USDA NOP sumó 204 impresiones y 11 clics. Total: 1.197 impresiones, 57 clics y 729.284,22 ARS.',
+      },
     },
   },
   cuar: {
@@ -533,6 +611,22 @@ export const PAID_DB = {
         analysis:
           'Octubre completo. La cuenta multiplicó su volumen frente a septiembre: 11.116 impresiones (+447%) y 523 clics (+367%), con 594.050,61 ARS invertidos. Agroexportación concentró el 36% de las impresiones (3.988), 268 clics y la única conversión del mes (210.141,53 ARS por lead), con el mejor CTR (6,72%) y el CPC más bajo de la cuenta (784,11 ARS). GHG fue la segunda en gasto (126.987,32 ARS). Smeta es una campaña nueva, activa desde el 27 de octubre (parcial): 101 impresiones y 5 clics. Total: 11.116 impresiones, 523 clics y 594.050,61 ARS.',
       },
+      m11: {
+        channel: 'Google Ads Search',
+        objetivo: 'Generación de leads',
+        totals: { impressions: 12796, clicks: 621, ctr: 4.85, cpc: 616.49, cost: 382838.64, currency: 'ARS', conversions: 3, convRate: 0.48, costPerConv: 127612.88 },
+        campaigns: [
+          { name: 'Agroexportación', impressions: 7506, clicks: 403, ctr: 5.37, cpc: 286.81, cost: 115584.22, conversions: 1, convRate: 0.25, costPerConv: 115584.22 },
+          { name: 'Smeta', impressions: 358, clicks: 35, ctr: 9.78, cpc: 2073.26, cost: 72564.16, conversions: 1, convRate: 2.86, costPerConv: 72564.16 },
+          { name: 'GHG', impressions: 514, clicks: 26, ctr: 5.06, cpc: 1932.05, cost: 50233.42, conversions: 0, convRate: 0, costPerConv: 0 },
+          { name: 'Industria', impressions: 2143, clicks: 63, ctr: 2.94, cpc: 795.58, cost: 50121.55, conversions: 0, convRate: 0, costPerConv: 0 },
+          { name: 'Cadena de Custodia', impressions: 996, clicks: 48, ctr: 4.82, cpc: 836.76, cost: 40164.51, conversions: 1, convRate: 2.08, costPerConv: 40164.51 },
+          { name: 'Agro sostenible', impressions: 677, clicks: 25, ctr: 3.69, cpc: 1178.45, cost: 29461.28, conversions: 0, convRate: 0, costPerConv: 0 },
+          { name: 'Biocombustible', impressions: 602, clicks: 21, ctr: 3.49, cpc: 1176.64, cost: 24709.5, conversions: 0, convRate: 0, costPerConv: 0 },
+        ],
+        analysis:
+          'Noviembre completo. Frente a octubre, 12.796 impresiones (+15%) y 621 clics (+19%), con 382.838,64 ARS invertidos (−36%): el CPC de la cuenta bajó de 1.135,85 a 616,49 ARS. Tres conversiones en el mes (una en octubre), una de Agroexportación, una de Smeta y una de Cadena de Custodia (127.612,88 ARS por lead en promedio). Agroexportación concentró el 59% de las impresiones (7.506), 403 clics y el CPC más bajo (286,81 ARS). Smeta, en su primer mes completo, tuvo el mejor CTR (9,78%). Total: 12.796 impresiones, 621 clics y 382.838,64 ARS.',
+      },
     },
   },
   pcues: {
@@ -560,6 +654,17 @@ export const PAID_DB = {
         analysis:
           'Octubre completo. Frente a septiembre, 15.457 impresiones (+173%) y 934 clics (+150%), con 508.789,69 ARS invertidos; el CPC de ISO 27001 bajó de 975,03 a 502,49 ARS. ISO 27001 concentró casi toda la actividad (15.167 impresiones, 921 clics, CTR 6,07%). Competidores ISO 27001 sumó 290 impresiones y 13 clics, con un CPC de 3.538,09 ARS. Sin conversiones en el mes (una en septiembre). Total: 15.457 impresiones, 934 clics y 508.789,69 ARS.',
       },
+      m11: {
+        channel: 'Google Ads Search',
+        objetivo: 'Generación de leads',
+        totals: { impressions: 1728, clicks: 78, ctr: 4.51, cpc: 3072.74, cost: 239674.01, currency: 'ARS', conversions: 0, convRate: 0, costPerConv: 0 },
+        campaigns: [
+          { name: 'ISO 27001', impressions: 1687, clicks: 77, ctr: 4.56, cpc: 3053.87, cost: 235148.11, conversions: 0, convRate: 0, costPerConv: 0 },
+          { name: 'Competidores ISO 27001', impressions: 41, clicks: 1, ctr: 2.44, cpc: 4525.9, cost: 4525.9, conversions: 0, convRate: 0, costPerConv: 0 },
+        ],
+        analysis:
+          'Noviembre completo. Frente a octubre, 1.728 impresiones (−89%) y 78 clics (−92%), con 239.674,01 ARS invertidos (−53%); el CPC de ISO 27001 subió de 502,49 a 3.053,87 ARS. ISO 27001 concentró el 98% del gasto (1.687 impresiones, 77 clics, CTR 4,56%). Competidores ISO 27001 tuvo 41 impresiones y 1 clic. Sin conversiones en el mes. Total: 1.728 impresiones, 78 clics y 239.674,01 ARS.',
+      },
     },
   },
   pcuar: {
@@ -586,6 +691,17 @@ export const PAID_DB = {
         ],
         analysis:
           'Octubre completo. Frente a septiembre, 3.786 impresiones (+31%) y 227 clics (+43%), con 392.589,14 ARS invertidos. ISO 27001 hizo 3.694 impresiones y 224 clics (CTR 6,06%) y concentró el 99% del gasto. Competidores ISO 27001 tuvo 92 impresiones y 3 clics. Sin conversiones en el mes (una en septiembre). Total: 3.786 impresiones, 227 clics y 392.589,14 ARS.',
+      },
+      m11: {
+        channel: 'Google Ads Search',
+        objetivo: 'Generación de leads',
+        totals: { impressions: 2707, clicks: 156, ctr: 5.76, cpc: 1957.45, cost: 305362.1, currency: 'ARS', conversions: 0, convRate: 0, costPerConv: 0 },
+        campaigns: [
+          { name: 'ISO 27001', impressions: 2620, clicks: 148, ctr: 5.65, cpc: 1959.3, cost: 289975.98, conversions: 0, convRate: 0, costPerConv: 0 },
+          { name: 'Competidores ISO 27001', impressions: 87, clicks: 8, ctr: 9.2, cpc: 1923.27, cost: 15386.12, conversions: 0, convRate: 0, costPerConv: 0 },
+        ],
+        analysis:
+          'Noviembre completo. Frente a octubre, 2.707 impresiones (−28%) y 156 clics (−31%), con 305.362,10 ARS invertidos. ISO 27001 hizo 2.620 impresiones y 148 clics (CTR 5,65%) y concentró el 95% del gasto. Competidores ISO 27001 sumó 87 impresiones y 8 clics, con un CTR de 9,20%. Sin conversiones en el mes. Total: 2.707 impresiones, 156 clics y 305.362,10 ARS.',
       },
     },
   },

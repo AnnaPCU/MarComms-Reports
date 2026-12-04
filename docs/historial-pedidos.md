@@ -1782,3 +1782,8 @@
 
 (Respuestas del equipo: portugués en dos variantes, Brasil y Portugal; idiomas por cuenta como se propusieron — ver `docs/DECISIONES.md` §24.)
 
+
+## 4 de diciembre de 2026
+
+
+(Tarea automática de Paid Media, sin pedido nuevo: se procesó la entrega de SEO-SEM del 03/12 — Google Ads de noviembre 2026 de las 8 cuentas y la campaña de Meta de PS Argentina por TecnoManí, que se armó como campaña en paralelo con «PS Argentina - Evento TecnoManí - Search» porque son el mismo evento, como pide DECISIONES §22 y avisaba el LEEME de la entrega.)

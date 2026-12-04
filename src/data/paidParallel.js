@@ -16,10 +16,12 @@
 // ════════════════════════════════════════════════════════════════
 
 // PARALLEL:IMPORTS (build_parallel.py agrega acá)
+import parTecnomani202611 from './paidParallel/par-tecnomani-202611.js';
 import parIfpa202610 from './paidParallel/par-ifpa-202610.js';
 
 const CAMPAIGNS = [
   // PARALLEL:LIST (build_parallel.py agrega acá)
+  parTecnomani202611,
   parIfpa202610,
 ];
 

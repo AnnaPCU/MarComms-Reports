@@ -34,8 +34,8 @@ describe('período con el que abre cada vista', () => {
   });
 
   it('Paid: una cuenta con meses nunca abre en una campaña de Meta o en paralelo; sin meses, abre en la campaña más reciente', () => {
-    expect(latestPeriodFor('paid', 'cuar', periodsOf(REGISTRY.paid, 'cuar'))).toBe('m10');
-    expect(latestPeriodFor('paid', 'cuus', periodsOf(REGISTRY.paid, 'cuus'))).toBe('m10');
+    expect(latestPeriodFor('paid', 'cuar', periodsOf(REGISTRY.paid, 'cuar'))).toBe('m11');
+    expect(latestPeriodFor('paid', 'cuus', periodsOf(REGISTRY.paid, 'cuus'))).toBe('m11');
     const onlyCampaigns = REGISTRY.paid.accounts.find(({ id }) => !paid.listPeriods().some((p) => paid.hasDataFor(id, p.id)));
     if (onlyCampaigns) {
       const pid = latestPeriodFor('paid', onlyCampaigns.id, periodsOf(REGISTRY.paid, onlyCampaigns.id));

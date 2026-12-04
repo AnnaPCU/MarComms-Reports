@@ -46,6 +46,9 @@ export const FX_RATES = {
   // (api.frankfurter.dev): 1,1172. El euro quedó pendiente al cargar octubre
   // (17/11) y se completó el 25/11 al poder verificarlo en las 2 fuentes.
   m10: { date: '2026-10-30', USD: 1560, usdPerEur: 1.1172 },
+  // 30/11: Canal 26 · Minuto Ya · El Litoral (cierre BNA 1.580 / 1.630) ·
+  // BCE tipos de referencia (data-api.ecb.europa.eu + api.frankfurter.dev): 1,0894
+  m11: { date: '2026-11-30', USD: 1630, usdPerEur: 1.0894 },
 
   // ── Campañas (cierre de la campaña) ──
   // Aapresid (Meta, 03–07/08): Cronista (cierre BNA) · La Nación · Río Negro ·
@@ -55,4 +58,8 @@ export const FX_RATES = {
   // BCE tipos de referencia del 23/10 (la resolución del BOE no estaba
   // publicada todavía al cargarlo, 26/10/2026)
   'par-ifpa-202610': { date: '2026-10-23', USD: 1550, usdPerEur: 1.1193 },
+  // TecnoManí (Google 20/11 + Meta 24–27/11): Ámbito (cierre BNA 1.575 / 1.625) ·
+  // Minuto Ya · Canal 26 · BCE tipos de referencia del 27/11
+  // (data-api.ecb.europa.eu + api.frankfurter.dev): 1,0957
+  'par-tecnomani-202611': { date: '2026-11-27', USD: 1625, usdPerEur: 1.0957 },
 };

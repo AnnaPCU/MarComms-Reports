@@ -29,7 +29,9 @@ describe('campaña en paralelo (Google Ads + Meta Ads): IFPA · CU Estados Unido
     const ids = REGISTRY.paid.periodsFor('cuus').map((p) => p.id);
     expect(ids[0]).toBe(PID);
     expect(ids).toContain('m09');
-    expect(listSpecialPeriods()[0].id).toBe(PID); // más reciente primero
+    // más reciente primero: TecnoManí (nov 2026, PS Argentina) va antes que IFPA
+    expect(listSpecialPeriods().map((p) => p.id)).toEqual(expect.arrayContaining(['par-tecnomani-202611', PID]));
+    expect(listSpecialPeriods()[0].id).toBe('par-tecnomani-202611');
   });
 
   it('Google: totales del vuelo y semanal por grupo que cuadran con el informe de campañas', () => {
@@ -64,7 +66,7 @@ describe('campaña en paralelo (Google Ads + Meta Ads): IFPA · CU Estados Unido
   });
 
   it('el último mes de la cuenta sigue siendo un mes, nunca la campaña en paralelo', () => {
-    expect(latestPeriod('paid', { account: 'cuus' }).id).toBe('m10');
+    expect(latestPeriod('paid', { account: 'cuus' }).id).toBe('m11');
   });
 });
 

@@ -1,0 +1,14 @@
+{
+  "_nota": "Armado por Claude el 04/12/2026 (tarea programada). La entrega de SEO-SEM del 03/12 trajo el mes de Google Ads (google-ads/2026-11) y la campaña de Meta de TecnoManí (meta-ads/2026-11-arg-ps); su LEEME pedía reubicarla si el evento tenía campaña en Google, y la tenía («PS Argentina - Evento TecnoManí - Search», desde el 20/11): campaña en paralelo (DECISIONES §22). Los 3 informes de «Google Ads/» son las filas de esa campaña copiadas tal cual del export mensual: la campaña arrancó el 20/11 y no tuvo actividad en la semana del 30/11, así que el mes completo cubre todo su vuelo. «cuenta»: psar, deducida del prefijo «PS - ARG» (venía así en el campaña.json de la entrega).",
+  "id": "par-tecnomani-202611",
+  "label": "TecnoManí · Nov 2026",
+  "labelEn": "TecnoManí · Nov 2026",
+  "cuenta": "psar",
+  "evento": "TecnoManí 2026",
+  "campañas": {
+    "PS - ARG - Tecnomani - Campaña GEO": {
+      "id": "geo",
+      "etiqueta": { "es": "GEO · WhatsApp", "en": "GEO · WhatsApp" }
+    }
+  }
+}
