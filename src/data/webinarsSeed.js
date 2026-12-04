@@ -13,6 +13,12 @@
 // (board). Desde el 16/9/2026 no se arma un link custom por evento.
 export const HUBSPOT_PIPELINE_URL = 'https://app.hubspot.com/contacts/47081900/objects/0-3/views/all/board';
 
+// Botón «Base de datos» (desde dic 2026, solo webinars NUEVOS): cada evento
+// puede traer `bbdd: { url: 'https://…' }`, el link al entregable de la base
+// de datos armado en Gemini. Sale de `evento.json` («bbdd_url») de la carpeta
+// del evento (scripts/webinars/build_event.py). Sin ese campo no hay botón:
+// los webinars anteriores no lo tienen y no se les agrega.
+
 // Una cuenta por audiencia: los webinars en español para LATAM y los
 // globales en inglés (base Américas + Europa) son series distintas.
 export const WEBINAR_CLIENTS = [

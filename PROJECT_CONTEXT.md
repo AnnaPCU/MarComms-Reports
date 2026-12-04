@@ -627,6 +627,13 @@ Env vars (`.env.local`): solo `VITE_SHARED_PASSWORD` (opcional; default
   `metricas/email-marketing/_procesados/2026-10-ifpa/` (se subió como
   `AAAA-MM-2026-10-IFPA-CAMPAIGN`).
 
+- **Webinars: botón «Base de datos»** (4/12/2026): a la derecha de la
+  botonera de vistas, abre en otra pestaña el entregable de la base de datos
+  armado en Gemini. Solo webinars nuevos: la URL llega en `evento.json`
+  (`bbdd_url`) de la carpeta del evento y `build_event.py` la pasa como
+  `bbdd: {url}`. Ningún webinar cargado la tiene todavía. Criterios en
+  `docs/DECISIONES.md` §25.
+
 - **Links externos de Social Media + portugués** (3/12/2026): 20 links
   `/s/<token>/` (uno por vista: general de cada cuenta y cada país de CU
   Latinoamérica, CU North America y PS Iberia & Americas), uso externo, con

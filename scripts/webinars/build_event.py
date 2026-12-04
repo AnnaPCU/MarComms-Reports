@@ -13,6 +13,11 @@
 # salen de acá: se redactan sobre estos números. Regla de honestidad: lo
 # que el export no trae (LinkedIn, costo, encuestas) queda en null/[].
 #
+# Base de datos (desde dic 2026, solo webinars nuevos): si la carpeta del
+# evento trae `evento.json` con `"bbdd_url"`, el JSON sale con
+# `bbdd: {url}` y el reporte muestra el botón «Base de datos» (abre el
+# entregable armado en Gemini). Sin ese archivo, `bbdd` es null y no hay botón.
+#
 # Uso:
 #   python3 scripts/webinars/build_event.py "<leads.xlsx>" <carpeta con members_*.csv> [out.json]
 # Requiere: pip install openpyxl
@@ -234,12 +239,33 @@ def main_segments(wb, folder):
     return out
 
 
+BBDD_URL_RE = re.compile(r'^https://[^\s"<>]+$')
+
+
+def read_bbdd(xlsx):
+    """Link a la base de datos del evento (evento.json junto al Excel) o None."""
+    meta_path = os.path.join(os.path.dirname(os.path.abspath(xlsx)), 'evento.json')
+    if not os.path.exists(meta_path):
+        print('  base de datos: sin evento.json -> el reporte no muestra el botón «Base de datos»', file=sys.stderr)
+        return None
+    meta = json.load(open(meta_path, encoding='utf-8'))
+    url = (meta.get('bbdd_url') or '').strip()
+    if not url:
+        print('  base de datos: evento.json sin "bbdd_url" -> sin botón', file=sys.stderr)
+        return None
+    if not BBDD_URL_RE.match(url):
+        sys.exit(f'evento.json: "bbdd_url" tiene que ser un link https completo (llegó: {url!r})')
+    print(f'  base de datos: {url}', file=sys.stderr)
+    return {'url': url}
+
+
 def main():
     xlsx, folder = sys.argv[1], sys.argv[2]
     out_path = sys.argv[3] if len(sys.argv) > 3 else None
     wb = openpyxl.load_workbook(xlsx, data_only=True)
     if 'Base externa' in wb.sheetnames:
         out = main_segments(wb, folder)
+        out['bbdd'] = read_bbdd(xlsx)
         js = json.dumps(out, ensure_ascii=False, indent=1)
         if out_path:
             open(out_path, 'w').write(js); print('wrote', out_path, file=sys.stderr)
@@ -372,6 +398,7 @@ def main():
         'hotLeads': rows,
         'email': email,
         'registrationWindow': [R[0]['Hora de registro'], R[-1]['Hora de registro']] if R else None,
+        'bbdd': read_bbdd(xlsx),
     }
     js = json.dumps(out, ensure_ascii=False, indent=1)
     if out_path:

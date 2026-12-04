@@ -1787,3 +1787,9 @@
 
 
 (Tarea automática de Paid Media, sin pedido nuevo: se procesó la entrega de SEO-SEM del 03/12 — Google Ads de noviembre 2026 de las 8 cuentas y la campaña de Meta de PS Argentina por TecnoManí, que se armó como campaña en paralelo con «PS Argentina - Evento TecnoManí - Search» porque son el mismo evento, como pide DECISIONES §22 y avisaba el LEEME de la entrega.)
+
+
+**#148** (4/12/2026)
+
+> Bueno, estupendo trabajo. Necesito avanzar con otro pedido. Dentro de webinars hay muchas vistas. Dentro de webinars hay muchas vistas. Está la general, la de webinar, de mi marketing y social media. Quiero que agregues una a la derecha que sea BBDD, o sea, bases de datos. Es más, puedes poner bases de datos y listo. O base de datos. En el cual ese botón, esa botonera va a funcionar como una redirección a una URL que te voy a mandar para las próximas campañas, donde se muestra el entregable final de lo que es la base de datos, que básicamente es una especie de estructura ya prearmada, es un Gemini puntualmente prearmado. Imagínate como un artifact, pero versión Gemini con todo el entregable más estético para poder ver la base de datos final. Ahora, claramente hay dos cosas. Primero, campañas, webinars viejos no van a tener esa base de datos, esa botonera, porque no existe y porque tampoco vamos a implementarlo para las viejas. La idea es implementarlo para las nuevas, los nuevos webinars. Entonces, para ello habría que ajustar la estructura de entrega de importación de webinars desde GitHub para que funcione esto. Así que ajustame eso también.
+

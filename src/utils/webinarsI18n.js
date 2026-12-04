@@ -21,7 +21,7 @@ export const SCORING_EN = {
 export const WBN_STR = {
   es: {
     viewLabel: 'Vista',
-    views: { general: 'General', webinar: 'Webinar', email: 'Email Marketing', social: 'Social Media' },
+    views: { general: 'General', webinar: 'Webinar', email: 'Email Marketing', social: 'Social Media', bbdd: 'Base de datos' },
     pipelineBtn: 'Link al pipeline',
     fTema: 'Tema', fFecha: 'Fecha', fIdioma: 'Idioma', fAud: 'Audiencia objetivo', fCanales: 'Canales',
     reagendado: ' (reagendado desde una fecha anterior)',
@@ -145,7 +145,7 @@ export const WBN_STR = {
   },
   en: {
     viewLabel: 'View',
-    views: { general: 'Overview', webinar: 'Webinar', email: 'Email Marketing', social: 'Social Media' },
+    views: { general: 'Overview', webinar: 'Webinar', email: 'Email Marketing', social: 'Social Media', bbdd: 'Database' },
     pipelineBtn: 'Pipeline link',
     fTema: 'Topic', fFecha: 'Date', fIdioma: 'Language', fAud: 'Target audience', fCanales: 'Channels',
     reagendado: ' (rescheduled from an earlier date)',

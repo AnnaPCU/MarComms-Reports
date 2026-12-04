@@ -45,7 +45,7 @@ commit → deploy. No hay import por UI ni base de datos.
 | **Social Media** | LinkedIn Analytics | carpeta `metricas/social-media/` |
 | **Paid Media** | Google Ads (mes completo), Meta Ads (campaña puntual) | carpeta `metricas/paid-media/` (`google-ads/AAAA-MM/` · `meta-ads/AAAA-MM-<campaña>/`) o adjuntos; también la entrega por API del proyecto SEO-SEM (`docs/ENTREGA_PAID_DESDE_SEO_SEM.md`) |
 | **Email Marketing** | Mailchimp, Apollo | carpeta `metricas/email-marketing/` |
-| **Webinars** | Livestorm / Teams (+ Mailchimp, LinkedIn, HubSpot) | carpeta `metricas/webinars/` |
+| **Webinars** | Livestorm / Teams (+ Mailchimp, LinkedIn, HubSpot) | carpeta `metricas/webinars/` (webinars nuevos: `evento.json` con el link a la base de datos en Gemini → botón «Base de datos») |
 | **Website** | GA4, Search Console | adjuntos en la conversación (reporte trimestral .md → `scripts/website/md_to_seed.py`; se archiva en `metricas/website/_procesados/AAAA-QN/`) |
 | **Planes** (vista, no pilar) | Informe mensual del plan regional (PDF del equipo) | adjunto en la conversación |
 | **CRM** (deals, MQL, WON) | HubSpot, consultas de solo lectura por el conector | `scripts/crm/build_crm_seed.py` → `src/data/crmSeed.js` |

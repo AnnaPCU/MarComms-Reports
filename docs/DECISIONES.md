@@ -940,3 +940,28 @@ en español.
   `scripts/share/build_share_pages.mjs` (una página por link en `dist/s/`).
   `vercel.json` fija ese comando y reescribe `/s/<token>` a la página.
 
+
+## 25. Webinars: botón «Base de datos» (solo webinars nuevos)
+
+Pedido del equipo el 4/12/2026: sumar a la botonera de vistas de Webinars
+(General · Webinar · Email Marketing · Social Media) un botón **«Base de
+datos»** a la derecha que redirija a una URL: el entregable final de la base
+de datos del evento, armado en Gemini («como un artifact, pero versión
+Gemini»).
+
+- **No es una vista más**: es un link que abre en otra pestaña (con el ícono
+  de link externo). La opción con `href` de `SegmentedControl` lo resuelve
+  sin cambiar la botonera.
+- **Solo webinars nuevos**: el botón aparece únicamente si el evento trae
+  `bbdd.url` en el seed. Los anteriores (ISO 14064, EUDR, Plastic Packaging,
+  EmpCo, Fueling Conversations) no tienen base de datos y no se les agrega
+  (decisión del equipo). Un test lo verifica.
+- **Entrega**: la URL llega con el drop del evento, en
+  `metricas/webinars/AAAA-MM-<evento>/evento.json` (`{"bbdd_url": "https://…"}`).
+  `scripts/webinars/build_event.py` la lee, exige que sea un link https
+  completo y la devuelve como `bbdd: {url}`; si no viene, avisa y el
+  reporte va sin botón (no se inventa ni se completa).
+- **Descargables**: el botón viaja en el HTML descargado (interno y externo):
+  la base de datos es un entregable para el cliente. Se ve en ES («Base de
+  datos») y EN («Database»).
+
