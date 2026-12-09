@@ -629,9 +629,10 @@ Env vars (`.env.local`): solo `VITE_SHARED_PASSWORD` (opcional; default
 
 - **Webinars: botón «Base de datos»** (4/12/2026): a la derecha de la
   botonera de vistas, abre en otra pestaña el entregable de la base de datos
-  armado en Gemini. Solo webinars nuevos: la URL llega en `evento.json`
-  (`bbdd_url`) de la carpeta del evento y `build_event.py` la pasa como
-  `bbdd: {url}`. Ningún webinar cargado la tiene todavía. Criterios en
+  armado en Gemini. Solo webinars nuevos: la URL llega en un `Base de
+  datos.txt` con el link pegado (o el acceso directo del navegador, o el
+  `evento.json` anterior) en la carpeta del evento, y `build_event.py` la
+  pasa como `bbdd: {url}` (desde el 9/12/2026 no hace falta un .json). Ningún webinar cargado la tiene todavía. Criterios en
   `docs/DECISIONES.md` §25.
 
 - **Links externos de Social Media + portugués** (3/12/2026): 20 links

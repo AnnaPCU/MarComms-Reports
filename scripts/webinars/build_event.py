@@ -14,9 +14,10 @@
 # que el export no trae (LinkedIn, costo, encuestas) queda en null/[].
 #
 # Base de datos (desde dic 2026, solo webinars nuevos): si la carpeta del
-# evento trae `evento.json` con `"bbdd_url"`, el JSON sale con
-# `bbdd: {url}` y el reporte muestra el botón «Base de datos» (abre el
-# entregable armado en Gemini). Sin ese archivo, `bbdd` es null y no hay botón.
+# evento trae el link al entregable armado en Gemini (un «Base de datos.txt»
+# con el link pegado, o el acceso directo arrastrado desde el navegador; ver
+# read_bbdd), el JSON sale con `bbdd: {url}` y el reporte muestra el botón
+# «Base de datos». Sin eso, `bbdd` es null y no hay botón.
 #
 # Uso:
 #   python3 scripts/webinars/build_event.py "<leads.xlsx>" <carpeta con members_*.csv> [out.json]
@@ -240,22 +241,58 @@ def main_segments(wb, folder):
 
 
 BBDD_URL_RE = re.compile(r'^https://[^\s"<>]+$')
+BBDD_FIND_RE = re.compile(r'https://[^\s"\'<>\\{}()\[\]]+')
+# Archivos que pueden traer el link: texto (.txt, .md, .rtf de TextEdit) o el
+# acceso directo que crea el navegador al arrastrar un link a la carpeta
+# (.url en Windows, .webloc en Mac). Se reconocen por el nombre: tiene que
+# decir «base», «bbdd» o «database» (ej. «Base de datos.txt»).
+BBDD_EXTS = ('.txt', '.md', '.rtf', '.url', '.webloc')
+
+
+def _norm(name):
+    import unicodedata
+    return ''.join(c for c in unicodedata.normalize('NFD', name.lower()) if unicodedata.category(c) != 'Mn')
 
 
 def read_bbdd(xlsx):
-    """Link a la base de datos del evento (evento.json junto al Excel) o None."""
-    meta_path = os.path.join(os.path.dirname(os.path.abspath(xlsx)), 'evento.json')
-    if not os.path.exists(meta_path):
-        print('  base de datos: sin evento.json -> el reporte no muestra el botón «Base de datos»', file=sys.stderr)
+    """Link a la base de datos del evento (archivo junto al Excel) o None.
+
+    Formas aceptadas en la carpeta del evento (alcanza con una):
+      · «Base de datos.txt» con el link pegado adentro (lo más simple);
+      · el acceso directo que se crea al arrastrar el link desde el
+        navegador a la carpeta, renombrado «Base de datos» (.url / .webloc);
+      · evento.json con {"bbdd_url": "https://…"} (forma anterior).
+    Sin nada de eso, no hay botón «Base de datos» (webinars anteriores).
+    """
+    folder = os.path.dirname(os.path.abspath(xlsx))
+    urls, sources = [], []
+    meta_path = os.path.join(folder, 'evento.json')
+    if os.path.exists(meta_path):
+        u = (json.load(open(meta_path, encoding='utf-8')).get('bbdd_url') or '').strip()
+        if u:
+            urls.append(u); sources.append('evento.json')
+    for name in sorted(os.listdir(folder)):
+        n = _norm(name)
+        if not n.endswith(BBDD_EXTS) or not any(k in n for k in ('base', 'bbdd', 'database')):
+            continue
+        text = open(os.path.join(folder, name), encoding='utf-8', errors='ignore').read()
+        found = [u.rstrip('.,;:') for u in BBDD_FIND_RE.findall(text)]
+        if not found:
+            sys.exit(f'«{name}» no tiene un link que empiece con https:// (pegá el link completo de Gemini)')
+        urls += found; sources += [name] * len(found)
+    distinct = list(dict.fromkeys(urls))
+    if not distinct:
+        print('  base de datos: sin archivo «Base de datos» -> el reporte no muestra el botón', file=sys.stderr)
         return None
-    meta = json.load(open(meta_path, encoding='utf-8'))
-    url = (meta.get('bbdd_url') or '').strip()
-    if not url:
-        print('  base de datos: evento.json sin "bbdd_url" -> sin botón', file=sys.stderr)
-        return None
+    if len(distinct) > 1:
+        sys.exit('hay más de un link de base de datos en la carpeta, dejá uno solo:\n  ' +
+                 '\n  '.join(f'{u}  ({src})' for u, src in dict(zip(urls, sources)).items()))
+    url = distinct[0]
     if not BBDD_URL_RE.match(url):
-        sys.exit(f'evento.json: "bbdd_url" tiene que ser un link https completo (llegó: {url!r})')
-    print(f'  base de datos: {url}', file=sys.stderr)
+        sys.exit(f'el link de la base de datos tiene que ser completo y empezar con https:// (llegó: {url!r})')
+    if not re.match(r'https://(gemini\.google\.com|g\.co)/', url):
+        print(f'  aviso: el link no es de Gemini ({url}); se usa igual', file=sys.stderr)
+    print(f'  base de datos: {url}  (de {sources[urls.index(url)]})', file=sys.stderr)
     return {'url': url}
 
 

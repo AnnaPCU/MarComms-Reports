@@ -956,11 +956,17 @@ Gemini»).
   `bbdd.url` en el seed. Los anteriores (ISO 14064, EUDR, Plastic Packaging,
   EmpCo, Fueling Conversations) no tienen base de datos y no se les agrega
   (decisión del equipo). Un test lo verifica.
-- **Entrega**: la URL llega con el drop del evento, en
-  `metricas/webinars/AAAA-MM-<evento>/evento.json` (`{"bbdd_url": "https://…"}`).
-  `scripts/webinars/build_event.py` la lee, exige que sea un link https
-  completo y la devuelve como `bbdd: {url}`; si no viene, avisa y el
-  reporte va sin botón (no se inventa ni se completa).
+- **Entrega**: la URL llega con el drop del evento, en la carpeta
+  `metricas/webinars/AAAA-MM-<evento>/`. Primero se pidió un `evento.json`;
+  el 9/12/2026 el equipo pidió una alternativa porque «la persona promedio ni
+  sabe qué es un .json». Ahora alcanza con **un archivo de texto `Base de
+  datos.txt` con el link pegado** (se crea desde GitHub o con el Bloc de
+  notas / TextEdit, también `.rtf`) o con **el acceso directo que se crea al
+  arrastrar el link desde el navegador** (`.url` / `.webloc`), con un nombre
+  que diga «base», «bbdd» o «database». `evento.json` se sigue aceptando.
+  `scripts/webinars/build_event.py` busca el link, exige que sea https
+  completo, corta si hay dos distintos y lo devuelve como `bbdd: {url}`; si
+  no viene, avisa y el reporte va sin botón (no se inventa ni se completa).
 - **Descargables**: el botón viaja en el HTML descargado (interno y externo):
   la base de datos es un entregable para el cliente. Se ve en ES («Base de
   datos») y EN («Database»).

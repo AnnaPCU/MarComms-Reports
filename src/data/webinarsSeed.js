@@ -15,8 +15,9 @@ export const HUBSPOT_PIPELINE_URL = 'https://app.hubspot.com/contacts/47081900/o
 
 // Botón «Base de datos» (desde dic 2026, solo webinars NUEVOS): cada evento
 // puede traer `bbdd: { url: 'https://…' }`, el link al entregable de la base
-// de datos armado en Gemini. Sale de `evento.json` («bbdd_url») de la carpeta
-// del evento (scripts/webinars/build_event.py). Sin ese campo no hay botón:
+// de datos armado en Gemini. Sale del «Base de datos.txt» (o el acceso
+// directo, o evento.json) de la carpeta del evento
+// (scripts/webinars/build_event.py, read_bbdd). Sin ese campo no hay botón:
 // los webinars anteriores no lo tienen y no se les agrega.
 
 // Una cuenta por audiencia: los webinars en español para LATAM y los

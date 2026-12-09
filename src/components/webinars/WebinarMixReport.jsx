@@ -117,7 +117,7 @@ export function WebinarMixReport({ ev, accName }) {
             { id: 'email', label: t.views.email },
             { id: 'social', label: t.views.social },
             // Base de datos: link al entregable armado en Gemini. Solo en los
-            // webinars nuevos que lo traen (evento.json → bbdd.url).
+            // webinars nuevos que lo traen («Base de datos.txt» → bbdd.url).
             ...(ev.bbdd?.url ? [{ id: 'bbdd', label: t.views.bbdd, href: ev.bbdd.url }] : []),
           ]}
         />

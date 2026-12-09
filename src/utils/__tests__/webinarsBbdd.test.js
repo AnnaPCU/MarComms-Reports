@@ -3,7 +3,7 @@ import { WEBINARS_DB } from '@/data/webinarsSeed';
 import { WBN_STR } from '@/utils/webinarsI18n';
 
 // Botón «Base de datos» (pedido del 4/12/2026): solo webinars nuevos, con el
-// link al entregable armado en Gemini (evento.json → bbdd.url).
+// link al entregable armado en Gemini («Base de datos.txt» → bbdd.url).
 const OLD = ['wbn-iso14064', 'wbn-eudr', 'wbn-plastic', 'wbn-empco', 'wbn-fueling'];
 
 describe('Webinars · botón Base de datos', () => {

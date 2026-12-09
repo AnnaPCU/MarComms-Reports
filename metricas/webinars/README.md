@@ -22,21 +22,27 @@ Carpeta de ingesta de los exports de cada webinar. El tooling es
    vienen, el reporte lo dice («Sin exports de LinkedIn para este evento») y
    no inventa nada.
 
-4. **`evento.json` con el link a la base de datos** (webinars nuevos, desde
-   dic 2026): el entregable final de la base de datos del evento, armado en
-   Gemini. Es un archivo de texto en la carpeta del evento:
+4. **El link a la base de datos** (webinars nuevos, desde dic 2026): el
+   entregable final de la base de datos del evento, armado en Gemini. Va en
+   la carpeta del evento, de cualquiera de estas formas (alcanza con una):
 
-   ```json
-   { "bbdd_url": "https://gemini.google.com/share/…" }
-   ```
+   - **Un archivo de texto llamado `Base de datos.txt` con el link pegado
+     adentro** (lo más simple). Desde GitHub: en la carpeta del evento,
+     *Add file → Create new file*, nombre `Base de datos.txt`, pegar el link
+     y *Commit changes*. Desde la compu: Bloc de notas (Windows) o TextEdit
+     (Mac), pegar el link y guardar con ese nombre.
+   - **El acceso directo del navegador**: arrastrar el link desde la barra de
+     direcciones a la carpeta y renombrarlo `Base de datos`.
 
-   Con ese archivo, el reporte suma el botón **«Base de datos»** a la
-   derecha de la botonera de vistas (General · Webinar · Email Marketing ·
-   Social Media · Base de datos), que abre el link en otra pestaña. El link
-   tiene que ser completo y empezar con `https://` (el tooling corta si no).
-   Si el evento no trae `evento.json`, no hay botón. Los webinars anteriores
-   (ISO 14064, EUDR, Plastic Packaging, EmpCo, Fueling Conversations) no lo
-   tienen y no se les agrega.
+   Vale cualquier nombre que diga «base», «bbdd» o «database». El link tiene
+   que ser completo (empieza con `https://`) y estar compartido en Gemini como
+   «cualquiera con el link». Con eso, el reporte suma el botón **«Base de
+   datos»** a la derecha de la botonera de vistas (General · Webinar · Email
+   Marketing · Social Media · Base de datos), que abre el link en otra
+   pestaña. Si no viene, no hay botón. Los webinars anteriores (ISO 14064,
+   EUDR, Plastic Packaging, EmpCo, Fueling Conversations) no lo tienen y no
+   se les agrega. (También se acepta `evento.json` con `{"bbdd_url": "…"}`,
+   la forma anterior.)
 
 Si Livestorm reemplaza a Teams, subir sus exports crudos: el parser se ajusta
 con el primer drop real de esa plataforma.
@@ -57,7 +63,7 @@ las archiva igual con el evento.
 webinars/
 └── 2026-09-empco/                    ← una carpeta por evento: `AAAA-MM-<evento>`
     ├── <Webinar X> Leads.xlsx        ← Excel de lead scoring (Teams)
-    ├── evento.json                   ← link a la base de datos (Gemini): {"bbdd_url": "https://…"}
+    ├── Base de datos.txt             ← el link de Gemini pegado adentro (webinars nuevos)
     └── linkedin/                     ← capturas de los posteos (post-1.png, post-2.png…)
 ```
 
@@ -71,9 +77,11 @@ checkout en Windows): usar `2026-09-10` o el nombre del evento.
    empresas, engagement, leads priorizados, envíos y atribución del email).
    Tolera la columna «Internal / Partner» (EmpCo) además de «Internal»
    (Plastic). Si un lead no trae «Organization», usa el dominio del email
-   corporativo (genéricos → «—»). Si la carpeta trae `evento.json`, el JSON
-   sale con `bbdd: {url}` y se copia tal cual al evento en el seed (botón
-   «Base de datos»); si no, avisa que el reporte va sin ese botón.
+   corporativo (genéricos → «—»). Si la carpeta trae el link de la base de
+   datos, el JSON sale con `bbdd: {url}` y se copia tal cual al evento en el
+   seed (botón «Base de datos»); si no, avisa que el reporte va sin ese
+   botón. Corta si hay dos links distintos o si el archivo no tiene un link
+   https.
 2. Redacta sobre esos números los textos del reporte mixto (hallazgo, lecturas,
    plan de acción) y carga el evento en `src/data/webinarsSeed.js`, en la
    cuenta que corresponda (CU Latinoamérica en español · CU Global en inglés

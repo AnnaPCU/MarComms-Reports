@@ -1793,3 +1793,10 @@
 
 > Bueno, estupendo trabajo. Necesito avanzar con otro pedido. Dentro de webinars hay muchas vistas. Dentro de webinars hay muchas vistas. Está la general, la de webinar, de mi marketing y social media. Quiero que agregues una a la derecha que sea BBDD, o sea, bases de datos. Es más, puedes poner bases de datos y listo. O base de datos. En el cual ese botón, esa botonera va a funcionar como una redirección a una URL que te voy a mandar para las próximas campañas, donde se muestra el entregable final de lo que es la base de datos, que básicamente es una especie de estructura ya prearmada, es un Gemini puntualmente prearmado. Imagínate como un artifact, pero versión Gemini con todo el entregable más estético para poder ver la base de datos final. Ahora, claramente hay dos cosas. Primero, campañas, webinars viejos no van a tener esa base de datos, esa botonera, porque no existe y porque tampoco vamos a implementarlo para las viejas. La idea es implementarlo para las nuevas, los nuevos webinars. Entonces, para ello habría que ajustar la estructura de entrega de importación de webinars desde GitHub para que funcione esto. Así que ajustame eso también.
 
+
+**#149** (9/12/2026)
+
+> Dame una alternativa a subir un .json, ya uqe la persona promedio ni sabe qeu es un .json
+
+(Ahora alcanza con un `Base de datos.txt` con el link pegado, o con el acceso directo del navegador; `evento.json` se sigue aceptando.)
+
