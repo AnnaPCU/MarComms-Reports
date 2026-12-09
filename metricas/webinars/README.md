@@ -23,9 +23,19 @@ Carpeta de ingesta de los exports de cada webinar. El tooling es
    no inventa nada.
 
 4. **El link a la base de datos** (webinars nuevos, desde dic 2026): el
-   entregable final de la base de datos del evento, armado en Gemini. Va en
-   la carpeta del evento, de cualquiera de estas formas (alcanza con una):
+   entregable final de la base de datos del evento, armado en Gemini. Alcanza
+   con una de estas formas:
 
+   - **En la descripción al subir los archivos a GitHub (lo más rápido).**
+     Al subir la carpeta del evento con *Add file → Upload files*, abajo, en
+     *Add an optional extended description*, escribir:
+
+     ```
+     Link al Gemini para BBDD: https://gemini.google.com/share/…
+     ```
+
+     y *Commit changes*. La línea tiene que decir «BBDD», «base de datos» o
+     «Gemini» y traer el link completo.
    - **Un archivo de texto llamado `Base de datos.txt` con el link pegado
      adentro** (lo más simple). Desde GitHub: en la carpeta del evento,
      *Add file → Create new file*, nombre `Base de datos.txt`, pegar el link
@@ -80,8 +90,9 @@ checkout en Windows): usar `2026-09-10` o el nombre del evento.
    corporativo (genéricos → «—»). Si la carpeta trae el link de la base de
    datos, el JSON sale con `bbdd: {url}` y se copia tal cual al evento en el
    seed (botón «Base de datos»); si no, avisa que el reporte va sin ese
-   botón. Corta si hay dos links distintos o si el archivo no tiene un link
-   https.
+   botón. Lee el link de la descripción de los commits que subieron la
+   carpeta y de los archivos de la carpeta. Corta si hay dos links distintos
+   o si un archivo «Base de datos» no tiene un link https.
 2. Redacta sobre esos números los textos del reporte mixto (hallazgo, lecturas,
    plan de acción) y carga el evento en `src/data/webinarsSeed.js`, en la
    cuenta que corresponda (CU Latinoamérica en español · CU Global en inglés

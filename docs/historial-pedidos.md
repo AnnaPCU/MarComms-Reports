@@ -1800,3 +1800,11 @@
 
 (Ahora alcanza con un `Base de datos.txt` con el link pegado, o con el acceso directo del navegador; `evento.json` se sigue aceptando.)
 
+
+**#150** (9/12/2026)
+
+> Y si para hacerlo mas rapido que lo ponga en la zona de "add an optional extended description" con una aclaracion de:
+> "Link al Gemini para BBDD: ...."
+
+(Se suma esa forma: el tooling lee el link de la descripción del commit que subió la carpeta del evento.)
+

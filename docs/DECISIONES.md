@@ -964,6 +964,12 @@ Gemini»).
   notas / TextEdit, también `.rtf`) o con **el acceso directo que se crea al
   arrastrar el link desde el navegador** (`.url` / `.webloc`), con un nombre
   que diga «base», «bbdd» o «database». `evento.json` se sigue aceptando.
+  Desde el mismo 9/12, la forma más rápida: escribir el link en la
+  **descripción del commit** al subir la carpeta en GitHub («Add an optional
+  extended description»), en una línea como «Link al Gemini para BBDD:
+  https://…» (tiene que decir «BBDD», «base de datos» o «Gemini»). El tooling
+  lo lee del historial de git de la carpeta (`git log`), así que hay que
+  procesar el evento desde un clon que tenga ese commit.
   `scripts/webinars/build_event.py` busca el link, exige que sea https
   completo, corta si hay dos distintos y lo devuelve como `bbdd: {url}`; si
   no viene, avisa y el reporte va sin botón (no se inventa ni se completa).

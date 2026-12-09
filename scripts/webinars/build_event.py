@@ -254,11 +254,33 @@ def _norm(name):
     return ''.join(c for c in unicodedata.normalize('NFD', name.lower()) if unicodedata.category(c) != 'Mn')
 
 
+BBDD_LINE_RE = re.compile(r'(bbdd|base de datos|database|gemini)', re.I)
+
+
+def bbdd_from_commits(folder):
+    """Links de base de datos escritos en los mensajes de los commits que
+    tocaron la carpeta del evento (la descripción que se completa al subir
+    los archivos desde GitHub). Sin git o sin historial, no devuelve nada."""
+    import subprocess
+    try:
+        log = subprocess.run(['git', '-C', folder, 'log', '--format=%B%x00', '--', '.'],
+                             capture_output=True, text=True, timeout=30).stdout
+    except (OSError, subprocess.SubprocessError):
+        return []
+    found = []
+    for line in log.replace('\x00', '\n').splitlines():
+        if BBDD_LINE_RE.search(line):
+            found += [u.rstrip('.,;:') for u in BBDD_FIND_RE.findall(line)]
+    return list(dict.fromkeys(found))
+
+
 def read_bbdd(xlsx):
     """Link a la base de datos del evento (archivo junto al Excel) o None.
 
-    Formas aceptadas en la carpeta del evento (alcanza con una):
-      · «Base de datos.txt» con el link pegado adentro (lo más simple);
+    Formas aceptadas (alcanza con una):
+      · en la descripción del commit al subir la carpeta en GitHub, una línea
+        como «Link al Gemini para BBDD: https://…» (lo más rápido);
+      · «Base de datos.txt» con el link pegado adentro;
       · el acceso directo que se crea al arrastrar el link desde el
         navegador a la carpeta, renombrado «Base de datos» (.url / .webloc);
       · evento.json con {"bbdd_url": "https://…"} (forma anterior).
@@ -266,6 +288,11 @@ def read_bbdd(xlsx):
     """
     folder = os.path.dirname(os.path.abspath(xlsx))
     urls, sources = [], []
+    # Descripción del commit con que se subió la carpeta en GitHub («Add an
+    # optional extended description»): una línea que nombre la base de datos
+    # y traiga el link, ej. «Link al Gemini para BBDD: https://…».
+    for u in bbdd_from_commits(folder):
+        urls.append(u); sources.append('descripción del commit')
     meta_path = os.path.join(folder, 'evento.json')
     if os.path.exists(meta_path):
         u = (json.load(open(meta_path, encoding='utf-8')).get('bbdd_url') or '').strip()
@@ -282,7 +309,7 @@ def read_bbdd(xlsx):
         urls += found; sources += [name] * len(found)
     distinct = list(dict.fromkeys(urls))
     if not distinct:
-        print('  base de datos: sin archivo «Base de datos» -> el reporte no muestra el botón', file=sys.stderr)
+        print('  base de datos: sin link (ni en la descripción del commit ni en un archivo «Base de datos») -> el reporte no muestra el botón', file=sys.stderr)
         return None
     if len(distinct) > 1:
         sys.exit('hay más de un link de base de datos en la carpeta, dejá uno solo:\n  ' +
